@@ -9,6 +9,9 @@ on:
       - '.github/workflows/placement-native-build.yml'
       - 'scripts/dreamplace/**'
       - 'scripts/patch_dreamplace_install.py'
+concurrency:
+  group: paired-placement-${{ github.ref }}
+  cancel-in-progress: true
 permissions:
   contents: read
   actions: read
@@ -43,6 +46,12 @@ jobs:
           exit 1
   benchmark:
     needs: runtime
+    env:
+      OMP_NUM_THREADS: 1
+      MKL_NUM_THREADS: 1
+      OPENBLAS_NUM_THREADS: 1
+      MPLBACKEND: Agg
+      PYTHONHASHSEED: '0'
     runs-on: ubuntu-24.04
     timeout-minutes: 350
     strategy:
@@ -69,7 +78,9 @@ jobs:
           enable-cache: false
       - name: Prepare baseline checkout and Python
         run: |
-          sudo rm -rf -- /usr/local/lib/android /usr/share/dotnet /opt/ghc /usr/local/.ghcup /opt/hostedtoolcache/CodeQL
+          if (( $(df -Pk . | awk 'NR == 2 { print $4 }') < 40 * 1024 * 1024 )); then
+            sudo rm -rf -- /usr/local/lib/android /usr/share/dotnet /opt/ghc /usr/local/.ghcup /opt/hostedtoolcache/CodeQL
+          fi
           git init -q "$RUNNER_TEMP/baseline"
           git -C "$RUNNER_TEMP/baseline" fetch --no-tags --depth=1 "https://github.com/$GITHUB_REPOSITORY.git" "$BASELINE"
           git -C "$RUNNER_TEMP/baseline" checkout --detach "$BASELINE"

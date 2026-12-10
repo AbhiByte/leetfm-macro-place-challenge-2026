@@ -3,7 +3,6 @@
 import argparse
 import hashlib
 import json
-import os
 from pathlib import Path
 import platform
 import statistics
@@ -34,6 +33,8 @@ def use_checkout(checkout):
 def worker(args):
     checkout = Path.cwd()
     use_checkout(checkout)
+    from numba import config
+    config.CACHE_DIR = str(args.scratch / "numba")
     import run_speed_comparison as canonical
     from dreamplace_bridge import run_bridge
     from placer.local_search.plateau_telemetry import flush_plateau_events
@@ -88,7 +89,7 @@ def worker(args):
         revision=subprocess.check_output(["git", "rev-parse", "HEAD"], text=True).strip(),
         worktree_fingerprint=final.get("worktree_fingerprint"), hierarchy_passed=True,
         independent_audit_passed=True, host=platform.node(), arch=platform.machine(),
-        python=sys.version, runner_run_id=os.environ.get("GITHUB_RUN_ID"),
+        python=sys.version,
     )
     write_json(args.out / "measurement.json", row)
     print("Verified " + json.dumps(row), flush=True)
@@ -203,15 +204,12 @@ def main():
                     checkout = baseline if arm == "baseline" else ROOT
                     scratch = work / arm
                     print(f"{name} round {repeat} {arm}", flush=True)
-                    threading = dict(OMP_NUM_THREADS="1", OPENBLAS_NUM_THREADS="1", MKL_NUM_THREADS="1")
-                    env = {**os.environ, **threading, "NUMBA_CACHE_DIR": str(scratch / "numba"),
-                           "PYTHONHASHSEED": "0", "MPLBACKEND": "Agg"}
                     with (target / "run.log").open("w") as log:
                         proc = subprocess.run([
                             sys.executable, str(SCRIPT), "--arm", arm, "--out", str(target),
                             "--inputs", str(inputs), "--scratch", str(scratch), "--round",
                             str(repeat), name,
-                        ], cwd=checkout, env=env, stdout=log, stderr=subprocess.STDOUT)
+                        ], cwd=checkout, stdout=log, stderr=subprocess.STDOUT)
                     if proc.returncode:
                         print((target / "run.log").read_text()[-14000:], flush=True)
                         raise SystemExit(proc.returncode)
