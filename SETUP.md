@@ -38,7 +38,10 @@ of those solver integrations.
 Three tracked patches reproduce the configured runtime: `cuda12-cub.patch`,
 `runtime-fixes.patch`, and `apply_visualizer_patch.py`. They cover CUDA-12 CUB
 compatibility, zero-filler area handling, conditional optional-router creation,
-RUDY logging, and JSON-configured progress frames. The runtime fixes previously
+RUDY logging, and JSON-configured progress frames. On CPU-only build hosts, CMake uses the CUDA version of the pinned PyTorch wheel
+to select CUDA operator compilation. CPU placement runs on these hosts after the
+same native import preflight.
+The runtime fixes previously
 existed only in the ignored install tree. A fresh build also requires explicit
 greedy-legalizer template instantiation, now included in the tracked patch.
 Patches apply per file,

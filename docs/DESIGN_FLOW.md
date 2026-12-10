@@ -73,7 +73,8 @@ are in [PROGRESS.md](PROGRESS.md), with detailed controls in the
 The required DREAMPlace runtime is reproducible from a clean checkout through
 `scripts/dreamplace/bootstrap.sh all`. Production probes representative native
 extensions and the DREAMPlace 4.1 BB-Nesterov optimizer in the build Python
-before placement. Bootstrap `preflight` additionally checks source patches,
+before placement. CPU-only build hosts compile CUDA extensions from the pinned
+CUDA-enabled PyTorch wheel and toolchain. Bootstrap `preflight` additionally checks source patches,
 source/install agreement, exact Python dependencies, and CUDA build support.
 The tracked runtime patch captures the installed zero-filler fixes, optional
 router guard, and RUDY logging alongside the CUB and progress patches.

@@ -64,3 +64,8 @@ VECLIB_MAXIMUM_THREADS=1 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 \
     ariane133 ariane136 mempool_tile nvdla \
     --repeats 5 --out ml_data/hierarchy_splits/replay
 ```
+
+For full-placement comparisons, the compact benchmark worker calls
+`activate_compact_split()` from `test/diagnostic/compact_split_arm.py` before
+timing the placer. It runs in its own process and records the number of split
+calls and their total time, including any first-call compilation or cache load.

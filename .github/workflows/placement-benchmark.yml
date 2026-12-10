@@ -2,6 +2,9 @@ name: Native placement benchmark
 on:
   push:
     branches: [codex/native-placement-benchmarks]
+    paths:
+      - '.github/workflows/placement-benchmark.yml'
+      - 'test/diagnostic/profile_hierarchy_splits.py'
 permissions:
   contents: read
 jobs:

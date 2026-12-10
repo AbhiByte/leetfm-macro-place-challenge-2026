@@ -560,6 +560,8 @@ Lipschitz step. A clean checkout can reproduce the local CUDA 12.1 build with
 all installed Python dependencies, plus 113 toolchain archives with checksums
 in `environment-linux-64.lock`. It initializes its own source repository even
 inside the parent checkout and supports fresh or recorded local source revisions.
+The native build detects CUDA support from the pinned PyTorch wheel, allowing
+CPU benchmark hosts to compile the same configured extensions.
 The CUDA-12 CUB patch, runtime-fixes patch, and progress patch are applied before
 building. The runtime patch captures existing zero-filler handling, the optional
 NCTUgr construction guard, and RUDY logging from the configured install; it does
