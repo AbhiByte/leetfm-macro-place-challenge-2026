@@ -44,6 +44,24 @@ placement proxy, and end-to-end runtime require separate measurement.
 | ibm18 | 1 | 388.80 | 19.08 | 20.42 | 677.7 | 442.5 |
 | All calls | 76 | 5842.64 | 299.44 | 295.03 | 4842.3 | 1106.6 |
 
+## Native Linux replay
+
+Two GitHub Actions jobs ran the same five-repeat measurements on x86-64 Linux.
+All 76 splits reproduced the production partition and cut ratio on both hosts.
+The netlist and initial-placement hashes matched the macOS replay on all 21 designs.
+
+| Hosted CPU | Python (ms) | Compiled (ms) | Compact (ms) | Compiled peak (MiB) | Compact peak (MiB) |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Intel Xeon 6975P-C | 10,134.42 | 502.10 | 474.57 | 4.729 | 1.081 |
+| AMD EPYC 9V45 | 8,836.93 | 501.78 | 493.60 | 4.729 | 1.081 |
+
+Against the dense compiled control, compact indexing reduced the sum of warm
+split medians by 5.48% on Intel and 1.63% on AMD. It increased split time on
+three of the 15 active designs on Intel and six on AMD. Both jobs uploaded
+per-call samples, input hashes, CPU model details and dependency versions.
+[Intel run](https://github.com/AbhiByte/leetfm-macro-place-challenge-2026/actions/runs/48661580050) ·
+[AMD run](https://github.com/AbhiByte/leetfm-macro-place-challenge-2026/actions/runs/48661776225)
+
 ## Reproduce
 
 The measurement host was an Apple M5 Pro running arm64 macOS, Python 3.12.14,
