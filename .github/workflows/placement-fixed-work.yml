@@ -1,0 +1,74 @@
+name: Bounded placement replay
+on:
+  push:
+    branches: [codex/placement-fixed-work-check]
+    paths:
+      - '.github/workflows/placement-fixed-work.yml'
+      - 'test/diagnostic/paired_native_benchmark.py'
+permissions:
+  contents: read
+  actions: read
+env:
+  BASELINE: 07e4e3fb5e0ed6f094359e0c64e1e388acba001d
+  UV_PYTHON_INSTALL_DIR: /home/runner/viva-python
+jobs:
+  benchmark:
+    env:
+      OMP_NUM_THREADS: 1
+      MKL_NUM_THREADS: 1
+      OPENBLAS_NUM_THREADS: 1
+      MPLBACKEND: Agg
+      PYTHONHASHSEED: '0'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 350
+    strategy:
+      fail-fast: false
+      matrix:
+        design: [ibm03, ibm10, ibm13, ibm17]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          submodules: true
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@v6
+        with:
+          enable-cache: false
+      - name: Prepare baseline checkout and Python
+        run: |
+          if (( $(df -Pk . | awk 'NR == 2 { print $4 }') < 40 * 1024 * 1024 )); then
+            sudo rm -rf -- /usr/local/lib/android /usr/share/dotnet /opt/ghc /usr/local/.ghcup /opt/hostedtoolcache/CodeQL
+          fi
+          git init -q "$RUNNER_TEMP/baseline"
+          git -C "$RUNNER_TEMP/baseline" fetch --no-tags --depth=1 "https://github.com/$GITHUB_REPOSITORY.git" "$BASELINE"
+          git -C "$RUNNER_TEMP/baseline" checkout --detach "$BASELINE"
+          rmdir "$RUNNER_TEMP/baseline/external/MacroPlacement"
+          ln -s "$GITHUB_WORKSPACE/external/MacroPlacement" "$RUNNER_TEMP/baseline/external/MacroPlacement"
+          ln -s "$GITHUB_WORKSPACE/dreamplace_build" "$RUNNER_TEMP/baseline/dreamplace_build"
+          uv python install 3.10.20 3.12.14
+          uv venv --python 3.12.14
+          uv pip install torch==2.10.0 --index-url https://download.pytorch.org/whl/cpu
+          uv pip install numpy==2.4.2 numba==0.65.1 matplotlib==3.10.8 tqdm==4.67.3 absl-py==2.4.0 scipy==1.17.0
+      - uses: actions/download-artifact@v4
+        with:
+          name: vivaplace-runtime
+          path: ${{ runner.temp }}/runtime
+          run-id: 48662663842
+          github-token: ${{ github.token }}
+      - name: Verify solver and run paired placements
+        env:
+          DESIGN: ${{ matrix.design }}
+        run: |
+          (cd "$RUNNER_TEMP/runtime" && sha256sum -c vivaplace-runtime.sha256)
+          tar -I zstd -xf "$RUNNER_TEMP/runtime/vivaplace-runtime.tar.zst"
+          rm "$RUNNER_TEMP/runtime/vivaplace-runtime.tar.zst"
+          PYTHONPATH=src .venv/bin/python -c 'from dreamplace_bridge.run_bridge import is_available, availability_error; assert is_available(), availability_error()'
+          mkdir -p results
+          lscpu > results/cpu.txt
+          uv pip freeze > results/dependencies.txt
+          .venv/bin/python test/diagnostic/paired_native_benchmark.py --baseline "$RUNNER_TEMP/baseline" --out results/pairs --repeats 1 --no-deadlines "$DESIGN"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: paired-fixed-${{ matrix.design }}
+          path: results/
+          retention-days: 7

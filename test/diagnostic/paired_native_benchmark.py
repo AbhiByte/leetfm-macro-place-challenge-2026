@@ -71,6 +71,8 @@ def worker(args):
         source = args.inputs / "external/MacroPlacement/Testcases/ICCAD04" / name
     input_hashes = {s: digest(source / s) for s in ("netlist.pb.txt", "initial.plc")}
     sys.argv = ["run_speed_comparison", "--out", str(args.out), name]
+    if args.no_deadlines:
+        sys.argv.append("--no-deadlines")
     canonical.main()
     # Synthetic truth auditing rebuilds the hierarchy. Snapshot the placement counters first.
     splits = dict(counter) if counter is not None else None
@@ -80,7 +82,7 @@ def worker(args):
     assert final["passed"] and final["vector_passed"] and final["hard_quality_passed"] and not final["violations"], final
     canonical.audit_saved(args.out, [name])
     from utils import constants as const
-    assert not const.DREAMPLACE_GPU and not const.HIER_DIAGNOSTIC_NO_DEADLINES
+    assert not const.DREAMPLACE_GPU and const.HIER_DIAGNOSTIC_NO_DEADLINES == args.no_deadlines
     row, = json.loads((args.out / "results.json").read_text())
     row.update(
         arm=args.arm, round=args.round, suite="ng45" if name in NG45_BENCHMARKS else
@@ -91,6 +93,15 @@ def worker(args):
         independent_audit_passed=True, host=platform.node(), arch=platform.machine(),
         python=sys.version,
     )
+    row["no_deadlines"] = args.no_deadlines
+    if args.no_deadlines:
+        seeds = [r for r in trace if r["event"] == "hierarchy_contract_audit" and r["stage"] == "seed_candidate"]
+        passes = [r for r in trace if r["event"] == "hier_plateau_telemetry"]
+        assert seeds and passes and all(r["diagnostic_no_deadlines"] for r in passes)
+        row["seed_candidates"] = [[r[k] for k in ("candidate", "selected", "passed", "score")]
+                                  for r in seeds]
+        row["pass_work"] = [[r[k] for k in ("plateau_pass", "candidates", "legal", "scored", "accepts")]
+                            for r in passes]
     write_json(args.out / "measurement.json", row)
     print("Verified " + json.dumps(row), flush=True)
 
@@ -120,6 +131,8 @@ def summarize(directory):
             old = by_key[new["benchmark"], new["round"], before]
             if (old["input_sha256"], old["host"]) != (new["input_sha256"], new["host"]):
                 raise ValueError(f"Unpaired inputs or hosts: {new['benchmark']}")
+            if old.get("no_deadlines", False) != new.get("no_deadlines", False):
+                raise ValueError("Cannot compare different deadline settings")
             comparisons.append(dict(
                 comparison=f"{after}_vs_{before}", benchmark=new["benchmark"], suite=new["suite"],
                 round=new["round"], before_s=old["runtime"], after_s=new["runtime"],
@@ -128,6 +141,11 @@ def summarize(directory):
                 equal_coordinates=old["placement_sha256"] == new["placement_sha256"],
                 cache_misses=[old["cache"]["misses"], new["cache"]["misses"]],
             ))
+            if new.get("no_deadlines"):
+                comparisons[-1].update(
+                    equal_seed_candidates=old["seed_candidates"] == new["seed_candidates"],
+                    equal_pass_work=old["pass_work"] == new["pass_work"],
+                )
     suites = []
     for comparison, suite, repeat in sorted({(r["comparison"], r["suite"], r["round"]) for r in comparisons}):
         batch = [r for r in comparisons if (r["comparison"], r["suite"], r["round"]) == (comparison, suite, repeat)]
@@ -151,6 +169,7 @@ def main():
     p.add_argument("--baseline", type=Path)
     p.add_argument("--out", type=Path)
     p.add_argument("--repeats", type=int, default=3, help="warm repetitions after the cold run")
+    p.add_argument("--no-deadlines", action="store_true", help="Replay bounded passes without ordinary wall-clock guards")
     p.add_argument("--arms", default="baseline,candidate,compact")
     p.add_argument("--summarize", type=Path)
     p.add_argument("names", nargs="*")
@@ -180,7 +199,7 @@ def main():
     args.out.mkdir(parents=True, exist_ok=False)
     baseline = args.baseline.resolve()
     write_json(args.out / "planned.json", {
-        "designs": names, "arms": arms, "warm_repeats": args.repeats,
+        "no_deadlines": args.no_deadlines, "designs": names, "arms": arms, "warm_repeats": args.repeats,
         "round_zero": "cold DREAMPlace cache", "later_rounds": "reuse the same arm's seed cache",
     })
     with tempfile.TemporaryDirectory(prefix="vivaplace-paired-") as temp:
@@ -208,7 +227,7 @@ def main():
                         proc = subprocess.run([
                             sys.executable, str(SCRIPT), "--arm", arm, "--out", str(target),
                             "--inputs", str(inputs), "--scratch", str(scratch), "--round",
-                            str(repeat), name,
+                            str(repeat), name, *(["--no-deadlines"] if args.no_deadlines else []),
                         ], cwd=checkout, stdout=log, stderr=subprocess.STDOUT)
                     if proc.returncode:
                         print((target / "run.log").read_text()[-14000:], flush=True)
