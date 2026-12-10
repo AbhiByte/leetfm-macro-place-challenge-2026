@@ -6,22 +6,41 @@ on:
       - '.github/workflows/placement-paired.yml'
       - 'test/diagnostic/paired_native_benchmark.py'
       - 'test/diagnostic/compact_split_arm.py'
+      - '.github/workflows/placement-native-build.yml'
+      - 'scripts/dreamplace/**'
+      - 'scripts/patch_dreamplace_install.py'
 permissions:
   contents: read
   actions: read
 env:
   BASELINE: 07e4e3fb5e0ed6f094359e0c64e1e388acba001d
-  BUILD_RUN: '48661776305'
   UV_PYTHON_INSTALL_DIR: /home/runner/viva-python
 jobs:
   runtime:
     runs-on: ubuntu-24.04
     timeout-minutes: 260
+    outputs:
+      run_id: ${{ steps.build.outputs.run_id }}
     steps:
-      - name: Wait for the verified build
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Wait for the build matching this checkout's runtime inputs
+        id: build
         env:
           GH_TOKEN: ${{ github.token }}
-        run: gh run watch "$BUILD_RUN" --repo "$GITHUB_REPOSITORY" --interval 45 --exit-status
+        run: |
+          for attempt in {1..20}; do
+            read -r id revision < <(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/placement-native-build.yml/runs?branch=$GITHUB_REF_NAME&per_page=1" --jq '.workflow_runs[0] | [.id,.head_sha] | @tsv')
+            git fetch --no-tags --depth=1 origin "$revision"
+            if git diff --quiet "$revision" HEAD -- scripts/dreamplace scripts/patch_dreamplace_install.py .github/workflows/placement-native-build.yml; then
+              echo "run_id=$id" >> "$GITHUB_OUTPUT"
+              gh run watch "$id" --repo "$GITHUB_REPOSITORY" --interval 45 --exit-status
+              exit $?
+            fi
+            sleep 15
+          done
+          exit 1
   benchmark:
     needs: runtime
     runs-on: ubuntu-24.04
@@ -65,7 +84,7 @@ jobs:
         with:
           name: vivaplace-runtime
           path: ${{ runner.temp }}/runtime
-          run-id: ${{ env.BUILD_RUN }}
+          run-id: ${{ needs.runtime.outputs.run_id }}
           github-token: ${{ github.token }}
       - name: Verify solver and run paired placements
         env:

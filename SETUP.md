@@ -27,7 +27,9 @@ with archive checksums; `environment.yml` describes the top-level dependencies.
 Rerunning bootstrap completes an interrupted Python dependency installation.
 The HeteroSTA 1.1-20251211 archive is pinned by upstream and checked against
 the configured archive's SHA-256 before compilation. CUDA headers are located
-explicitly under the toolchain's `targets/x86_64-linux/include`; no local
+via CMake's search paths under `targets/x86_64-linux/include`. The locked
+`targets/x86_64-linux/lib/stubs` supplies the build-time CUDA driver library
+on CPU-only runners. No local
 header symlinks are required.
 Link-time dependency lookup uses the pinned PyTorch/CUDA libraries, preventing
 a host CUDA installation from supplying incompatible transitive libraries.
