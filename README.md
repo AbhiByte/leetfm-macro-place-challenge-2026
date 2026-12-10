@@ -1,269 +1,328 @@
-# Partcl/HRT Macro Placement Challenge
+# VivaPlace: Hierarchy-Preserving Macro Placement
 
-<img src="assets/HRT.png" alt="Hudson River Trading" height="80"> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <img src="assets/partcl.png" alt="Partcl" height="80">
+Macro placement is one of the hardest combinatorial problems in chip design.
+A modern SoC netlist contains hundreds of hard macros (SRAMs, analog blocks,
+hardened IP) and thousands of standard-cell clusters connected by tens of
+thousands of nets, and the search space over their legal, non-overlapping
+positions is exponential in macro count. A placement is judged not by one
+number but by several that pull in different directions at once: wirelength
+wants macros close together, congestion and density want them spread apart,
+and routability wants clear keepout margins, grid-aligned spacing, and no
+narrow notches between blocks. None of these proxies directly measures the
+things that actually break chips downstream, IR drop, electromigration,
+clock skew, but each one removes a structural condition that tends to cause
+those failures once routing happens. Worse, a netlist also carries
+hierarchical structure, RTL modules and their sub-blocks, that a purely
+proxy-driven optimizer has no reason to respect: minimizing a flat wirelength
+or congestion score can scatter a tightly-connected subsystem across the die
+even though keeping it together would make the eventual physical design more
+robust and easier to route, clock, and debug.
 
-**Win $20,000 by developing better macro placement algorithms!**
+This repository is our submission to the [Partcl/HRT Macro Placement
+Challenge](https://github.com/partcleda/macro-place-challenge-2026), built on
+the ICCAD04 benchmark suite and the TILOS exact proxy evaluator. We treat
+exact proxy cost as the optimization objective, subject to legality and
+hierarchy preservation. Extra hierarchy compactness or headroom cannot justify
+a higher-cost seed, and final envelope isolation is removed. The placer infers
+a hierarchy model directly from netlist connectivity, conservatively refining a nearly all-covering flat
+component from shared hard-to-soft affinity when ordinary connectivity hides
+its boundaries. It also retains one non-recursive parent/child level. When no
+explicit or retained connectivity parent exists, direct/shared-soft structural
+relations are reinforced by initial placement proximity, local macro density,
+and placed wire pressure; proximity alone cannot declare an IP. Active leaf
+clusters can then relocate or exchange slots inside a larger parent region
+without changing the global DREAMPlace partition. Region swaps exact-score two stable
+prefixes and skip an untouched suffix only when either prefix already contains
+the same first acceptable move. Disposable batched congestion grids are reduced
+in place, and static hard-macro separation geometry is shared by every field
+and round in one swap schedule. The model is placed with a
+hierarchy-aware global solver
+(DREAMPlace, seeded with synthetic clique nets per cluster), legalizes hard
+macros in cluster-consecutive order, and then runs a sequence of
+exact-proxy-gated local search passes, region-locked relocation, cluster
+decompression, transactional graph-adjacent ownership transfer, region-bounded
+swaps, and congestion-driven coldspot
+tightening. A final graph-directed survivor can place a complete small leaf and
+its owned soft macros into density-safe gaps between large hard macros. It also
+tests hard-clear canvas-edge pockets with stable residual soft bundles,
+pass-local routing cohorts, and residual singleton soft macros. These
+passes improve wirelength, density, and congestion while preserving the dynamic
+hierarchy contract and the legality constraints the evaluator enforces.
+Exact proxy decides accepted moves within those constraints. After checkpoint
+selection, a bounded density pass can move free soft macros while freezing
+every hard macro, hierarchy role, and soft bundle. It verifies the proposed
+float32 output through the same bounds clamp used by the API return.
+The following cluster-tile search attributes directional congestion and density
+pressure to complete incident nets, then jointly rearranges small connected
+groups within one leaf/child partition. Ownership stays fixed, explicit soft
+bundles move rigidly, and only a fresh exact gain passing the existing hierarchy
+and legality gates can survive. Search is capped at 64 trials and three seconds
+of unused late-pass allowance.
 
-Partcl and Hudson River Trading are excited to co-host a competition to solve the macro placement problem. 
+The current cluster-tile same-input replay improves **4/31 designs**, leaves
+**27 unchanged**, and passes every hierarchy, legality, and independent tag/truth
+check. The deepest-child internal search was removed after its isolated
+31-design ablation preserved all coordinates and hierarchy metrics. See [PROGRESS.md](docs/PROGRESS.md) for paired controls
+and the distinction between fixed-work and ordinary timed results.
 
-## About Macro Placement
+The ordinary-guard run returns exactly the same 31 placements as the
+independently audited replay. Its evaluator headline means are IBM
+**1.181128351**, NG45 **0.717060223**, and synthetic **1.436273508**. Earlier
+score histories and timing controls are in [PROGRESS.md](docs/PROGRESS.md).
 
-Macro placement is the problem of positioning large fixed-size blocks (SRAMs, IPs, analog macros, etc.) on a chip floorplan so that routing congestion, timing, power delivery, and area constraints are balanced. Unlike standard-cell placement, macros have strong geometric and connectivity constraints, so the challenge is to explore a highly discrete design space while minimizing wirelength, avoiding blockages, and preserving downstream routability and timing quality.
+`MacroPlacer` accepts keyword-only `seed`, `event_sink`, and
+`dreamplace_sample_every` options. The unused restart/noise settings and overall
+`time_budget_s` option are removed. VivaPlace uses per-pass time limits and
+exact-score quotas; `src/place_design.py` no longer advertises the ignored
+`--budget` flag.
 
-For example, the **ibm01** benchmark has:
-- **246 hard macros** of varying sizes (ranging from 0.8 to 27 μm², with 33× size variation)
-- **7,269 nets** connecting macros to each other and to 894 pre-placed standard cell clusters
-- **A 22.9 × 23.0 μm canvas** with 42.8% area utilization
-
-<p align="center">
-  <img src="assets/sa_ibm01.gif" alt="Simulated annealing on ibm01" width="600"><br>
-  <img src="assets/fd_ibm01.gif" alt="Force-directed placement on ibm01" width="600">
-</p>
-
-## About HRT Hardware
-
-Hudson River Trading (HRT) is a leading quantitative trading firm at the forefront of technical innovation in global financial markets.
-
-HRT’s Hardware team builds the high-performance compute systems at the core of our trading infrastructure. We use FPGAs and ASICs to drive low-latency decision-making and power custom solutions across the trading stack, from bespoke circuits to machine learning accelerators.
-
-We’re proud to sponsor this competition because advancing macro placement and low-level hardware optimization directly aligns with the kinds of hard, performance-critical engineering challenges our teams tackle every day.
-
-Joining Hudson River Trading’s hardware team means working alongside leading engineers in one of the most advanced computing environments in global finance. Learn more about open roles at [hudsonrivertrading.com](https://www.hudsonrivertrading.com/).
-
-## About Partcl
-
-Partcl is rebuilding chip design infrastructure from the ground up for the GPU era.
-
-Modern chip design is slow, fragmented, and fundamentally constrained by tools built decades ago. Critical workflows like timing analysis and placement still take hours to days - limiting how much engineers can explore and optimize.
-
-We’re changing that.
-
-Partcl develops GPU-accelerated systems for physical design that run orders of magnitude faster than legacy tools. Our goal is simple: make iteration cheap enough that design space exploration becomes the default, not the exception.
-
-## Background Papers
-[An Updated Assessment of Reinforcement Learning for Macro Placement](https://ieeexplore.ieee.org/stamp/stamp.jsp?tp=&arnumber=11300304)
-
-[Assessment of Reinforcement Learning for Macro Placement](https://vlsicad.ucsd.edu/Publications/Conferences/396/c396.pdf)
-
-[A graph placement methodology for fast chip design](https://www.nature.com/articles/s41586-021-03544-w.epdf?sharing_token=tYaxh2mR5EozfsSL0WHZLdRgN0jAjWel9jnR3ZoTv0PW0K0NmVrRsFPaMa9Y5We9O4Hqf_liatg-lvhiVcYpHL_YQpqkurA31sxqtmA-E1yNUWVMMVSBxWSp7ZFFIWawYQYnEXoBE4esRDSWqubhDFWUPyI5wK_5B_YIO-D_kS8%3D)
-
-## 🏆 Prizes
-
-- **$20,000 — Grand Prize:** The top 7 submissions by proxy score are evaluated through the OpenROAD flow on NG45 designs (including hidden designs). Among those 7, the submission that beats the SA and RePlAce baselines (reported in [An Updated Assessment of Reinforcement Learning for Macro Placement](https://ieeexplore.ieee.org/stamp/stamp.jsp?tp=&arnumber=11300304)) by the largest margin on WNS, TNS, and Area wins the Grand Prize. 
-- **$20,000 — First Place (Proxy):** Awarded to the #1 submission by proxy score. Only awarded if no submission qualifies for the Grand Prize.
-- **$5,000 — Second Place:** Awarded to the runner-up of the Grand Prize. If no submission qualifies for the Grand Prize, awarded to the #2 submission by proxy score.
-- **$4,000 — Innovation Award:** Granted to the most creative or technically innovative approach among the top entries, as determined by the judging panel.
-- **Swag:** Every valid submission gets HRT swag!
-- **Note:** An additional score adjustment will be applied based on human-expert analysis of the resulting placement.
-
-## Submission Format
-
-- All submissions will be via google form. Submissions may be made public or private before the end of judging.
-- Private submissions will be required to share repository with judges so they may clone/evaluate the method.
-- Teams may be up to 5 individuals.
-- The deadline for submissions is May 21, 2026, 11:59 pacific.
-- All teams may only submit one algorithm.
-- **All winning implementations must be made open-source under Apache 2.0 or GPL**
-- All submissions must be registered via this [Submission Link](https://forms.gle/YDRtYV5Vq68SZgKW9).
-- All submissions must be under 1 hour end-to-end runtime (per benchmark) for the macro placement algorithm.
-- All submissions will be evaluated on a AMD EPYC 9655P with 16 cores + 100GB of memory and an NVIDIA RTX 6000 Ada 48GB.
-
-## Additional Rules
-
-### Allowed
-
-- **Any algorithmic approach**: SA, RL, GNN, analytical methods, hybrid approaches, learning-based, etc.
-- **Any framework**: PyTorch, TensorFlow, JAX, or pure Python/C++
-- **Any optimization technique**: Gradient descent, evolutionary algorithms, local search, etc.
-- **Training on public benchmarks**: You can learn from the IBM benchmark data
-
-### Not Allowed
-
-- Modifying the evaluation functions (must use TILOS MacroPlacement evaluator as-is)
-- Hardcoding solutions for specific benchmarks (must be general algorithm)
-- Using external/proprietary placement tools (must be open-source submission)
-- Exceeding runtime limits (1 hour per benchmark hard timeout)
-- Overlaps in resulting placement
-
-## Evaluation Details
-
-Evaluation is two-tiered:
-
-### Tier 1: Proxy Cost Ranking (All Submissions)
-
-All submissions are ranked by **proxy cost** across the 18 IBM benchmarks. This is the primary qualifying metric. Proxy cost is computed using the TILOS MacroPlacement evaluator:
-
-> **Proxy Cost = 1.0 × Wirelength + 0.5 × Density + 0.5 × Congestion**
-
-Baseline numbers are from: [An Updated Assessment of Reinforcement Learning for Macro Placement](https://ieeexplore.ieee.org/stamp/stamp.jsp?tp=&arnumber=11300304)
-
-### Tier 2: OpenROAD Flow Validation (Top Submissions)
-
-The top 7 submissions by proxy score will be evaluated through the full **OpenROAD flow** on NG45 designs to measure real PnR outcomes: **WNS, TNS, and Area**.
-
-- The **Grand Prize ($20K)** is awarded based on best OpenROAD results among these top submissions.
-- To qualify, you must surpass the SA and RePlAce baselines for WNS, TNS, and Area.
-- To avoid overfitting, we will also evaluate on 1-2 hidden NG45 designs.
-
-## 🚀 Quick Start
-
-### Installation 
+## Setup
 
 ```bash
-# Clone the repository
-git clone https://github.com/partcleda/partcl-macro-place-challenge.git
-cd partcl-macro-place-challenge
-
-# Initialize TILOS MacroPlacement submodule (required for evaluation)
 git submodule update --init external/MacroPlacement
-
-# Install the package and all dependencies
 uv sync
-
-# Verify the setup
-uv run evaluate submissions/examples/greedy_row_placer.py -b ibm01
+uv pip install -r requirements.txt   # numba is required, not optional
+# Required on a clean checkout: pinned DREAMPlace source/toolchain/build.
+scripts/dreamplace/bootstrap.sh all
+# Verify source patches, runtime parity, pinned packages, and native ABI.
+scripts/dreamplace/bootstrap.sh preflight
 ```
 
-### Run Your First Example
+The bootstrap reproduces the configured runtime using tracked source patches,
+an exact Linux toolchain lock, and pinned Python dependencies. See
+[SETUP.md](SETUP.md) for prerequisites and isolated build directories.
+
+## Commands
+
+Placement and diagnostic configuration uses `src/utils/constants.py`; environment
+overrides are ignored. CPU DREAMPlace and the existing search quotas remain the
+defaults. Diagnostic CLIs set constants directly for their isolated runs.
+Rejected GPU overlap, graph-construction/affinity, and RUDY seed experiments are
+retired. The CPU split study and GPU soft-refinement replay remain offline;
+fresh replay inputs use `run_dreamplace_cuda_comparison.py --capture-final`.
 
 ```bash
-# Run the greedy row placer on ibm01
-uv run evaluate submissions/examples/greedy_row_placer.py
+# Single benchmark - fastest feedback loop
+uv run evaluate src/main.py -b ibm10
 
-# Run on all 17 IBM benchmarks
-uv run evaluate submissions/examples/greedy_row_placer.py --all
+# Experimental CUDA seeds: first set DREAMPLACE_GPU = True in src/utils/constants.py
+uv run evaluate src/main.py -b ibm10
 
-# Run on NG45 commercial designs (ariane133, ariane136, mempool_tile, nvdla)
-uv run evaluate submissions/examples/greedy_row_placer.py --ng45
+# Full IBM ICCAD04 suite
+uv run evaluate src/main.py --all
 
-# Visualize the result
-uv run evaluate submissions/examples/greedy_row_placer.py --vis
-uv run evaluate submissions/examples/greedy_row_placer.py --all --vis
+# NG45 commercial designs (OpenROAD inputs)
+uv run evaluate src/main.py --ng45
+
+# Contract headroom and counterfactual slack calibration
+uv run python scripts/analyze_hierarchy_contract.py \
+  ml_data/plateau_telemetry/plateau_telemetry.jsonl
+
+# Reconcile exclusive placer phases against the API boundary
+uv run python scripts/analyze_plateau_telemetry.py \
+  ml_data/plateau_telemetry/plateau_telemetry.jsonl --coverage
+
+# Visualize a placement
+uv run evaluate src/main.py -b ibm10 --vis
+
+# Live accepted-move dashboard (optional Qt dependencies)
+uv run --extra visualizer python src/visualizer/main.py --benchmark ibm10
+
+# Evaluator-parity dashboard using the ordinary cached DREAMPlace seed
+uv run --extra visualizer python src/visualizer/main.py \
+  --benchmark ibm10 --use-dreamplace-cache
+
+# Generated/custom design directory; initial.plc is optional
+uv run --extra visualizer python src/visualizer/main.py \
+  --benchmark-dir test/benchmarks/testcases/syn01_wide
+
+# Replay a completed or partially written live trace
+uv run --extra visualizer python src/visualizer/main.py \
+  --replay ml_data/visualizer/ibm10
+
+# Export that replay as a shareable H.264 MP4 at 10× slower speed
+uv run --extra visualizer python src/visualizer/main.py \
+  --replay ml_data/visualizer/ibm10 \
+  --export-mp4 vivaplace-ibm10.mp4 --export-speed 0.1
+
+# Run the standard EDA flow (LEF/DEF/Verilog/SDC/Liberty in, DEF/Tcl/QoR out)
+uv run python src/place_design.py \
+  --lef tech.lef --lef macros.lef --def floorplan.def \
+  --out-def placed.def --out-tcl place_macros.tcl --report qor.rpt
 ```
 
-Running on all benchmarks produces a summary like:
+Live visualization is a research diagnostic, not a runtime benchmark. It
+bypasses the DREAMPlace final-position cache so optimizer motion is observable;
+ordinary evaluator commands retain the production cache and Qt-free execution
+path. See the [visualizer guide](src/visualizer/README.md) for controls, trace
+semantics, MP4 export, custom output paths, and overhead details.
+
+## How It Works
+
+```mermaid
+flowchart TD
+    A[Benchmark netlist] --> B[Infer hierarchy<br/>hard clusters, owned/bridge soft roles,<br/>one spatial/structural parent/child level]
+    B --> C[Grouped DREAMPlace global placement<br/>synthetic clique nets per cluster]
+    C --> D[Cluster-consecutive hard legalization]
+
+    D --> P[Seed portfolio: exact-scored hierarchy-aware candidates]
+    P --> S0[Legalized initial.plc]
+    P --> S1[Grouped DREAMPlace basin]
+    P --> S2[Recurrent prototype round 1]
+    P --> S3[Recurrent prototype round 2]
+    P --> S4[Explicit-tag route-channel seed]
+    P --> S5[Conditional initial-anchored recurrent repair]
+    S0 --> E[Enforce the per-component contract,<br/>select the lowest exact-proxy<br/>contract-passing seed]
+    S1 --> E
+    S2 --> E
+    S3 --> E
+    S4 --> E
+    S5 --> E
+    S1 --> S7[Repair one-component mandatory near miss<br/>only when at least 95% source displacement remains]
+    S7 --> E
+
+    E --> F[Congestion-expanded hierarchy regions]
+    F --> F0[Small-leaf assembly]
+    F0 --> F2[Freeze confidence-calibrated<br/>colour islands]
+    F2 --> G[Region-locked relocation + soft cleanup<br/>hard containment prefilter before exact scoring]
+    G --> G1[Small-leaf consolidation replay]
+    G1 --> G2[Parent-bounded child relocation<br/>and sibling slot swaps]
+    G2 --> H[Exact-gated cluster decompression]
+    H --> H1[Adjacent-cluster swaps and relocation<br/>transactional ownership transfer + same-leaf repair]
+    H1 --> I[Region-bounded hard/soft swaps<br/>two stable exact prefixes]
+    I --> I2[Explicit high-confidence soft-bundle relocation<br/>final-state exact acceptance]
+    I2 --> J[Coldspot tightening<br/>congestion-driven local relief]
+    J --> K[Topology-aware leaf survivor floorplanning:<br/>internal adjacency, boundary ports,<br/>owned-soft barycentres]
+    K --> V[Whole-leaf void relocation<br/>and boundary expansion]
+    V --> L{Final legality,<br/>bounds, and<br/>hierarchy audit}
+    L -->|pass| Q[Bounded free-soft density relief]
+    L -->|drift| N[Roll back to best<br/>audit-passing checkpoint]
+    N --> Q
+    Q --> R[Joint cluster-tile rearrangement<br/>fresh float32 exact + complete hierarchy gate]
+    R --> M[Macro center coordinates]
+
+    classDef seed fill:#e3f2fd,stroke:#1976d2,color:#0d47a1
+    classDef cand fill:#bbdefb,stroke:#1565c0,color:#0d47a1
+    classDef search fill:#fff3e0,stroke:#ef6c00,color:#e65100
+    classDef audit fill:#e8f5e9,stroke:#2e7d32,color:#1b5e20
+    class A,B,C,D,P,E,F0 seed
+    class S0,S1,S2,S3,S4,S5,S7 cand
+    class F,G,G1,G2,H,H1,I,I2,J,K,V,Q,R search
+    class L,M,N audit
 ```
-Benchmark     Proxy        SA   RePlAce     vs SA  vs RePlAce  Overlaps
-   ibm01    2.0463    1.3166    0.9976    -55.4%     -105.1%         0
-   ibm02    2.0431    1.9072    1.8370     -7.1%      -11.2%         0
-   ...
-     AVG    2.2109    2.1251    1.4578     -4.0%      -51.7%         0
+
+Blue nodes build the hierarchy-aware seed; the lighter blue row is the seed
+portfolio — grouped DREAMPlace sits next to
+two bounded Re²MaP-inspired recurrent prototypes, the legalized `initial.plc`,
+a conditional initial-anchored recurrent repair,
+and, for explicit path-tag designs, a cluster-local route-channel seed. A mandatory lower-proxy seed
+that misses exactly one component may be projected toward the passing reference;
+the repaired state advances to exact scoring only when it is legal and retains
+at least 95% of the source displacement. Production legalizes
+`initial.plc` before it builds the reference limits. Non-mandatory candidates
+that already fail immutable hard components are removed before exact scoring;
+the remaining candidates are checked component-by-component; production selects
+the lowest exact proxy among passing candidates. The six-part
+hard/soft/graph hierarchy vector covers cluster compactness, worst spread,
+nearest-neighbor impurity, hierarchy-edge stretch, owned-soft distance, and
+bridge-soft corridor distance. Hierarchy quality and headroom are diagnostics
+once the contract passes; their former ranking modes are removed.
+For single-component affinity refinement, an already legal raw `initial.plc`
+can remain the immutable reference when its legalized form satisfies the raw
+limits, preventing double slack. If the raw hard placement is illegal, grouped
+DREAMPlace is the reference instead. This keeps seedless/random input from
+defining false hierarchy geometry while preserving the exact contract and
+final rollback gates.
+Orange
+nodes are the exact-proxy-gated local search passes; green nodes are the
+final audit and the rollback to the best audit-passing checkpoint if either
+the legacy hard-cluster quality or any hierarchy-vector component drifts too
+far from the selected seed.
+
+The same flow, written as a linear pipeline:
+
+```text
+benchmark -> infer hierarchy (hard clusters, owned/bridge soft roles)
+          -> grouped DREAMPlace global placement (synthetic clique nets)
+          -> cluster-consecutive hard legalization
+          -> seed portfolio: legalized initial.plc, grouped DP basin,
+             two recurrent hierarchy prototypes, a conditional initial-anchored
+             recurrent repair, and an explicit-tag-only route-channel candidate
+          -> exact-score all candidates, apply the per-component hierarchy
+             contract relative to the topology-appropriate legal reference,
+             then select the lowest exact proxy with stable candidate-name tie-breaking
+          -> congestion-expanded hierarchy regions
+          -> compact ordinary small leaves
+          -> freeze confidence-calibrated
+             per-colour hard/owned-soft island boxes and leaf-specific limits
+          -> region-locked relocation + soft cleanup; reject hard candidates
+             above the selected seed's containment limit before exact scoring
+          -> small-leaf consolidation replay
+          -> parent-bounded child relocation and sibling slot swaps
+          -> exact-gated cluster decompression
+          -> derive live frontier, cut, capacity, heat, routing-attribution,
+             and boundary-pressure state from the persistent hierarchy-ID graph
+          -> graph-adjacent hard/soft swaps, single relocation, and connected
+             frontier-bundle migration; commit dynamic
+             ownership only after exact proxy, density/congestion, and complete
+             hierarchy gates, rebuild capacity-directed regions, then repair
+             inside the updated leaves
+          -> region-bounded hard/soft swaps with two stable exact prefixes
+          -> hierarchy-bounded explicit high-confidence soft-bundle relocation;
+             exact-score only after the complete group move is formed
+          -> coldspot tightening (congestion-driven local relief)
+          -> topology-aware internal leaf survivor floorplanning: keep connected
+             hard macros adjacent, put external-demand macros on facing boundary
+             ports with routing-channel insets, and move owned softs toward
+             hard-affinity barycentres inside the frozen islands
+          -> exact-gated void relocation and boundary expansion
+          -> final legality, bounds, hard-cluster audit, and per-component
+             hierarchy-vector plus per-colour island audit using graph-derived
+             boundary-to-interior legalization order
+          -> bounded free-soft density relief, freezing every hierarchy role
+          -> bounded joint cluster-tile rearrangement inside one leaf/child;
+             fresh float32 exact gain and complete hierarchy/legality gates
+          -> macro center coordinates
 ```
 
-The greedy placer achieves zero overlaps but makes no attempt to optimize wirelength or connectivity — your job is to do better! See [`SETUP.md`](SETUP.md) for the full API reference and [`submissions/examples/`](submissions/examples/) for working examples.
+The hierarchy model and persistent location graph share one canonical active
+leaf-edge list. Macro adjacency is a cached traversal projection of the same
+immutable pin/net topology; retained child and parent edges are separate
+hierarchy-level projections. Hard ownership changes rebuild active edges from
+cached nets with the original full-net weighting, while soft-only ownership
+changes leave the hard hierarchy graph unchanged.
 
-## 🎯 IBM Benchmark Suite (ICCAD04)
+Every pass after the initial seed is gated by the exact proxy and, where
+relevant, a hierarchy-quality budget: a candidate move is only accepted if it
+improves the score without drifting too far from the placement's inferred
+hierarchy. See [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md)
+for the full pipeline and [`docs/OBJECTIVES.md`](docs/OBJECTIVES.md)
+for the structural objectives behind it.
 
-We evaluate on the complete ICCAD04 IBM benchmark suite:
+## Source Layout
 
-| Benchmark | Macros | Nets | Canvas (μm) | Area Util. | SA Baseline | RePlAce Baseline |
-|-----------|--------|------|-------------|------------|-------------|------------------|
-| **ibm01** | 246 | 7,269 | 22.9×23.0 | 42.8% | 1.3166 | **0.9976** ⭐ |
-| **ibm02** | 254 | 7,538 | 23.2×23.5 | 43.1% | 1.9072 | **1.8370** ⭐ |
-| **ibm03** | 269 | 8,045 | 24.1×24.3 | 44.2% | 1.7401 | **1.3222** ⭐ |
-| **ibm04** | 285 | 8,654 | 24.8×25.1 | 44.8% | 1.5037 | **1.3024** ⭐ |
-| **ibm06** | 318 | 9,745 | 26.1×26.5 | 46.1% | 2.5057 | **1.6187** ⭐ |
-| **ibm07** | 335 | 10,328 | 26.8×27.2 | 46.8% | 2.0229 | **1.4633** ⭐ |
-| **ibm08** | 352 | 10,901 | 27.5×27.9 | 47.4% | 1.9239 | **1.4285** ⭐ |
-| **ibm09** | 369 | 11,463 | 28.1×28.5 | 48.0% | 1.3875 | **1.1194** ⭐ |
-| **ibm10** | 387 | 12,018 | 28.8×29.2 | 48.6% | 2.1108 | **1.5009** ⭐ |
-| **ibm11** | 405 | 12,568 | 29.4×29.8 | 49.2% | 1.7111 | **1.1774** ⭐ |
-| **ibm12** | 423 | 13,111 | 30.1×30.5 | 49.8% | 2.8261 | **1.7261** ⭐ |
-| **ibm13** | 441 | 13,647 | 30.7×31.1 | 50.4% | 1.9141 | **1.3355** ⭐ |
-| **ibm14** | 460 | 14,178 | 31.4×31.8 | 51.0% | 2.2750 | **1.5436** ⭐ |
-| **ibm15** | 479 | 14,704 | 32.0×32.4 | 51.6% | 2.3000 | **1.5159** ⭐ |
-| **ibm16** | 498 | 15,225 | 32.7×33.1 | 52.2% | 2.2337 | **1.4780** ⭐ |
-| **ibm17** | 517 | 15,741 | 33.3×33.7 | 52.8% | 3.6726 | **1.6446** ⭐ |
-| **ibm18** | 537 | 16,253 | 34.0×34.4 | 53.4% | 2.7755 | **1.7722** ⭐ |
+```text
+src/main.py                evaluator-facing entrypoint
+src/placer/pipeline/       hierarchy orchestration
+src/placer/local_search/   hierarchy metrics, relocation, swaps, and coldspot search
+src/placer/scoring/        exact and incremental proxy scoring
+src/placer/routing/        routing demand and congestion helpers
+src/placer/legalize/       hard-macro legalization
+src/utils/                 runtime config and placement constants
+src/dreamplace_bridge/     pb.txt <-> Bookshelf bridge and DREAMPlace launcher
+src/eda_io/                LEF/DEF/Verilog/SDC/Liberty I/O layer
+test/verification/         correctness checks
+test/benchmarks/           synthetic anti-overfitting suite
+docs/                      architecture, design flow, objectives, issues, experiment ledger
+src/visualizer/            opt-in live dashboard, event schema, traces, and replay
+```
 
-Each benchmark includes:
-- Hard macros (you place these)
-- Soft macros (you can also place these)
-- Nets connecting all components
-- Initial placement (hand-crafted, serves as reference)
+## Documentation
 
-**Baseline Analysis:**
-- RePlAce (⭐) consistently outperforms SA across all benchmarks
-- RePlAce achieves 15-55% lower proxy cost than SA
-- **To qualify for the Grand Prize, your placement must also produce better WNS, TNS, and Area than both baselines when evaluated through the OpenROAD flow on NG45 designs**
-- Both baselines achieve zero overlaps (enforced as hard constraint)
-
-## 💡 Why This Is Hard
-
-Despite "only" 246-537 macros, this problem is extremely challenging:
-
-1. **Massive search space**: ~10^800 possible placements (even with constraints)
-2. **Conflicting objectives**: Wirelength wants clustering, density wants spreading, congestion wants routing space
-3. **Non-convex landscape**: Millions of local minima, discontinuities, plateaus
-4. **Long-range dependencies**: Moving one macro affects costs globally through thousands of nets
-5. **Hard constraints**: No overlaps between heterogeneous sizes (33× size variation)
-6. **Tight packing**: 43-53% area utilization leaves little slack
-7. **Runtime matters**: Must be fast enough to be practical (< 5 minutes ideal)
-
-Classical methods (SA, RePlAce) have been refined for decades but still have room for improvement!
-
-## 📖 Documentation
-
-- **Setup & API Reference**: [`SETUP.md`](SETUP.md) - Infrastructure details, benchmark format, cost computation, testing
-- **Example Submissions**: [`submissions/examples/`](submissions/examples/) - Working placer examples
-
-## 📚 References
-
-- **TILOS MacroPlacement**: [GitHub Repository](https://github.com/TILOS-AI-Institute/MacroPlacement)
-  - Source of evaluation infrastructure
-  - ICCAD04 benchmarks
-  - SA and RePlAce baseline implementations
-
-- **ICCAD04 Benchmarks**: Classic macro placement benchmark suite used in academic research
-
-## 🏅 Leaderboard
-
-Submissions are ranked by **average proxy cost** across all 17 IBM benchmarks (lower is better). Zero overlaps required on all benchmarks. Scores are unverified until confirmed by judges.
-
-| Rank | Team | Avg Proxy Cost | Best | Worst | Overlaps | Runtime | Verified |
-|------|------|---------------|------|-------|----------|---------|----------|
-| 1 | "UT Austin" - AS (DREAMPlace Analytical) | **1.4076** | — | — | 0 | 17s/bench | |
-| 2 | "BakaBobo" (Spread+Refine) | **1.4403** | — | — | 0 | 212s/bench | |
-| — | RePlAce (baseline) | **1.4578** | 0.9976 | 1.8370 | 0 | — | :white_check_mark: |
-| 3 | "Convex Optimization" (UWaterloo Student) | **1.4556** | — | — | 0 | 16s total | |
-| 4 | "another Waterloo kid" (Batched Nesterov GP) | **1.4568** | — | — | 0 | 118s/bench | |
-| 5 | "oracleX" (Oracle) | **1.5130** | — | — | 0 | 3min/bench | |
-| 6 | "CA" (congestion_aware) | **1.5238** | — | — | 0 | 13s/bench | |
-| 7 | Will Seed (Partcl) | **1.5338** | 1.1625 | 1.7965 | 0 | 35s total | :white_check_mark: |
-| 8 | "UT Austin" - RH (DREAMPlace) | **1.6037** | — | — | 0 | 4.5s/bench | |
-| 9 | "UT Austin" - CT (PROXYCost) | **1.8706** | — | — | 0 | 187s/bench | |
-| — | SA (baseline) | 2.1251 | 1.3166 | 3.6726 | 0 | — | :white_check_mark: |
-| — | Greedy Row (demo) | 2.2109 | 1.6728 | 2.7696 | 0 | 0.3s total | :white_check_mark: |
-
-*Submit your results via the [Submission Link](https://forms.gle/YDRtYV5Vq68SZgKW9)!*
-
-## 🤔 FAQ
-
-**Q: What benchmarks are used?**
-A: Tier 1 (proxy cost) uses 17 IBM ICCAD04 benchmarks — the standard academic suite with well-established baselines. Tier 2 (OpenROAD flow) uses NG45 commercial designs (ariane133, ariane136, mempool_tile, nvdla) plus 1-2 hidden designs. You can evaluate on both with `--all` (IBM) and `--ng45` (NG45).
-
-**Q: What if I beat one baseline but not the other?**
-A: You must beat BOTH SA and RePlAce baselines on WNS, TNS, and Area to qualify for the Grand Prize. You can still win the Proxy or Innovation prizes regardless.
-
-**Q: Are there hidden test cases?**
-A: All 17 IBM benchmarks for proxy cost ranking are public. The 4 NG45 designs are also public. For the OpenROAD flow evaluation (Tier 2), we will additionally test on 1-2 hidden NG45 designs to ensure generalization.
-
-**Q: What counts as "beating" the baseline?**
-A: For proxy cost (Tier 1), your aggregate score across all IBM benchmarks must be lower than the baselines. For the Grand Prize (Tier 2), your OpenROAD results for WNS, TNS, and Area must surpass both SA and RePlAce baselines on NG45 designs.
-
-## 📧 Contact
-
-- **Issues**: [GitHub Issues](https://github.com/partcleda/partcl-macro-place-challenge/issues)
-- **Email**: contact@partcl.com
-
-## 📄 License
-
-This project is licensed under the Apache License 2.0 - see [LICENSE.md](LICENSE.md) for details.
-
-## Competition Updates
-
-The organizers may update or clarify rules, evaluation details, timelines, prizes, or infrastructure as needed to ensure fairness, technical accuracy, and smooth operation of the competition. Any updates will be communicated through official channels and will apply going forward.
-
-Participation in the competition constitutes acceptance of the current rules and any subsequent updates. The organizers’ decisions regarding scoring, eligibility, and interpretation of these rules are final.
-
-Submissions & contact information may be shared with sponsors.
+- [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) - current pipeline and module reference
+- [`docs/DESIGN_FLOW.md`](docs/DESIGN_FLOW.md) - flow diagram
+- [`docs/OBJECTIVES.md`](docs/OBJECTIVES.md) - the structural objectives that motivate the design
+- [`docs/REFERENCES.md`](docs/REFERENCES.md) - research papers, technical sources, and external dependency links
+- [`docs/ISSUES.md`](docs/ISSUES.md) - current unresolved work
+- [`docs/PROGRESS.md`](docs/PROGRESS.md) - chronological experiment ledger; only its first status entry describes current production
+- [`src/visualizer/README.md`](src/visualizer/README.md) - live dashboard commands, controls, events, and trace format
