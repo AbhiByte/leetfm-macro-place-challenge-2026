@@ -2,6 +2,8 @@
 set -euo pipefail
 trial=test/diagnostic/failing_path_trial
 mkdir -p work/baseline source
+export EXPERIMENT=$DENSITY
+if [[ $PHASE == prepare ]]; then
 url=https://raw.githubusercontent.com/partcleda/MacroPlacement/45a721d01dfe56fc4800b95da52e9b4193b76d04
 if [[ $DESIGN == ariane133 ]]; then
     sram=fakeram45_256x16
@@ -14,31 +16,58 @@ for f in "${files[@]}" Enablements/NanGate45/lef/{NangateOpenCellLibrary.tech,Na
     mkdir -p "source/$(dirname "$f")"
     curl -fsSL --retry 3 "$url/$f" -o "source/$f"
 done
+fi
 run() {
-    docker run --rm -e ARM=baseline -e WITH_CTS=1 -e DESIGN -e CHECKPOINT -e METHOD \
+    docker run --rm -e ARM=baseline -e WITH_CTS=1 -e DESIGN -e EXPERIMENT -e CHECKPOINT -e METHOD \
         -v "$PWD/work:/work" -v "$PWD/source:/source:ro" -v "$PWD/$trial:/trial:ro" \
         -v "$PWD/test/diagnostic/nvdla_route:/scripts:ro" \
         openroad/orfs@sha256:28d98a8139c5091ea04ea367f86bf49bc197ec943e0a3c72cc8c7f141e8df9a9 \
         /OpenROAD-flow-scripts/tools/install/OpenROAD/bin/openroad -threads 2 -exit "$1" 2>&1 | tee "work/$2.log"
 }
+if [[ $PHASE == prepare ]]; then
 if [[ $DESIGN == ariane133 ]]; then
     cp source/Flows/NanGate45/ariane133/def/Util_51/manual_floorplan.def work/baseline/placement.def
     patch work/baseline/placement.def "$trial/ariane.patch"
     echo '4bc21ed5367920673ba8c3d02c9e0b86211d2b95310dd68325b9791b8b53c4dc  work/baseline/placement.def' | sha256sum -c -
-    run /trial/ariane_cts.tcl place
+    if [[ $EXPERIMENT == sensitivity || $EXPERIMENT == *72 ]]; then
+        sed 's/global_placement -density 0.75/global_placement -density 0.72/' "$trial/ariane_cts.tcl" > work/ariane_sensitivity.tcl
+        run /work/ariane_sensitivity.tcl place
+    else
+        run /trial/ariane_cts.tcl place
+    fi
 else
     cp "$trial/nvdla.tsv" work/baseline-macros.tsv
     run /scripts/prepare.tcl import
-    run /scripts/place.tcl place
+    if [[ $EXPERIMENT == sensitivity || $EXPERIMENT == *72 ]]; then
+        sed 's/global_placement -density 0.75/global_placement -density 0.72/' test/diagnostic/nvdla_route/place.tcl > work/nvdla_sensitivity.tcl
+        run /work/nvdla_sensitivity.tcl place
+    else
+        run /scripts/place.tcl place
+    fi
     mv work/baseline-cts.odb work/cts.odb
 fi
-export CHECKPOINT=cts METHOD=baseline
-run /trial/route.tcl baseline
-run /trial/cells_dump.tcl dump
-python3 "$trial/cells_plan.py" work | tee work/plan.log
-for arm in control moved; do
-    export METHOD=$arm CHECKPOINT=$arm
-    run /trial/cells_apply.tcl "place-$arm"
-    run /trial/route.tcl "$arm"
-done
-python3 "$trial/cells_verify.py" work | tee work/audit.log
+    export CHECKPOINT=cts METHOD=baseline
+    run /trial/guarded_route.tcl baseline
+    export EXPERIMENT=noop
+    : > work/changes.tsv
+    run /trial/change_drive.tcl noop-legalize
+    export CHECKPOINT=changed METHOD=noop
+    run /trial/guarded_route.tcl noop
+    python3 "$trial/select_eco.py" work/score-baseline work/score-noop work/score-noop
+    tar -czf snapshot.tgz work/cts.odb work/score-{baseline,noop} work/baseline-paths.json source
+    exit
+fi
+export EXPERIMENT=$CANDIDATE
+if [[ $CANDIDATE == synchronous ]]; then
+    python3 "$trial/rank_gates.py" work/baseline-paths.json source/Enablements/NanGate45/lef/NangateOpenCellLibrary.macro.mod.lef --limit 16 --per-group --synchronous-only > work/changes.tsv
+    run /trial/change_drive.tcl changes
+    python3 "$trial/verify_liberty.py" source/Enablements/NanGate45/lib/NangateOpenCellLibrary_typical.lib work/changes.log
+    export CHECKPOINT=changed
+else
+    if [[ $CANDIDATE == nets ]]; then python3 "$trial/rank_nets.py" work/baseline-paths.json > work/nets.txt; fi
+    run /trial/repair.tcl repair
+    export CHECKPOINT=repair
+fi
+export METHOD=$CANDIDATE
+run /trial/guarded_route.tcl candidate
+python3 "$trial/select_eco.py" work/score-baseline work/score-noop "work/score-$CANDIDATE" | tee work/verdict.log

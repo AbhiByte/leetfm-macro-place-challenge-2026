@@ -1,26 +1,66 @@
-name: Path-directed standard-cell placement
+name: Verify post-CTS timing ECOs by constrained path group
 on:
   push:
     branches: [codex/path-cell-trial]
 jobs:
-  paired:
+  prepare:
     runs-on: ubuntu-24.04
     strategy:
       fail-fast: false
       matrix:
         design: [ariane133, nvdla]
+        density: ['75', '72']
     env:
       DESIGN: ${{ matrix.design }}
+      DENSITY: ${{ matrix.density }}
+      PHASE: prepare
     timeout-minutes: 75
     steps:
       - uses: actions/checkout@v4
+      - run: python3 -m unittest discover -s test/diagnostic/failing_path_trial -p test_select_eco.py
       - run: bash test/diagnostic/failing_path_trial/ci.sh
+      - uses: actions/upload-artifact@v4
+        with:
+          name: snapshot-${{ matrix.design }}-${{ matrix.density }}
+          retention-days: 2
+          compression-level: 0
+          path: snapshot.tgz
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: ${{ matrix.design }}-cells
+          name: controls-${{ matrix.design }}-${{ matrix.density }}
           retention-days: 7
           path: |
-            work/moves.tsv
             work/*.log
-            work/*-paths.json
+            work/score-*
+  candidate:
+    needs: prepare
+    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        design: [ariane133, nvdla]
+        density: ['75', '72']
+        candidate: [setup, electrical, synchronous, nets]
+    env:
+      DESIGN: ${{ matrix.design }}
+      DENSITY: ${{ matrix.density }}
+      CANDIDATE: ${{ matrix.candidate }}
+      PHASE: candidate
+    timeout-minutes: 75
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: snapshot-${{ matrix.design }}-${{ matrix.density }}
+      - run: tar -xzf snapshot.tgz && bash test/diagnostic/failing_path_trial/ci.sh
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: result-${{ matrix.design }}-${{ matrix.density }}-${{ matrix.candidate }}
+          retention-days: 7
+          path: |
+            work/*.log
+            work/changes.tsv
+            work/nets.txt
+            work/score-*
