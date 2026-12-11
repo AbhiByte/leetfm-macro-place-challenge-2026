@@ -6,6 +6,17 @@ Target: beat RePlAce avg of 1.4578.
 > Only the first status entry is current production state; all later entries are
 > historical experiment records.
 >
+> **Status (2026-12-10 — native comparison on GitHub Actions)**
+>
+> All 372 ordinary placements and 24 bounded replay placements passed legality,
+> final hierarchy and independent audits. The six fixes matched baseline coordinates
+> and proxy on all 93 warm design comparisons. With the experimental compact
+> splitter, matched warm placements took 2.50% to 2.75% less time than the corrected
+> candidate across 31 designs. Cold IBM03 regressed from 1.014630914 to 1.038057089.
+> The production splitter remains Python. The clean runner already differed from the
+> historical suite means. All 176 maintained and native export tests passed.
+> See the [full comparison and raw measurements](NATIVE_PLACEMENT_BENCHMARK.md).
+>
 > **Status (2026-12-10 — seed reproducibility, EDA round trips, and CPU split replay)**
 >
 > The DREAMPlace cache now keys grouped seeds on the ordered membership of each
