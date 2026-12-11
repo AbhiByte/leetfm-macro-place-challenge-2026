@@ -57,6 +57,7 @@ elif [[ $EXPERIMENT == critical_route ]]; then
     export METHOD=critical_route
     run /trial/route.tcl critical_route
 else
+    if [[ $EXPERIMENT == nets* ]]; then python3 "$trial/rank_nets.py" work/baseline-paths.json > work/nets.txt; fi
     run /trial/repair.tcl repair
     export METHOD=repaired CHECKPOINT=repair
     run /trial/route.tcl repaired
