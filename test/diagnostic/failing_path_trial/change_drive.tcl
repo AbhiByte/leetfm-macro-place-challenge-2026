@@ -1,4 +1,4 @@
-read_db /work/cts.odb
+read_db /work/$::env(CHECKPOINT).odb
 source /trial/load.tcl
 set block [ord::get_db_block]
 set fp [open /work/changes.tsv r]

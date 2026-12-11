@@ -62,4 +62,10 @@ else
     run /trial/repair.tcl repair
     export METHOD=repaired CHECKPOINT=repair
     run /trial/route.tcl repaired
+    if [[ $EXPERIMENT == stage* ]]; then
+        python3 "$trial/rank_gates.py" work/repaired-paths.json source/Enablements/NanGate45/lef/NangateOpenCellLibrary.macro.mod.lef --synchronous-only --per-group --limit 16 > work/changes.tsv
+        run /trial/change_drive.tcl changes
+        export METHOD=staged CHECKPOINT=changed
+        run /trial/route.tcl staged
+    fi
 fi
