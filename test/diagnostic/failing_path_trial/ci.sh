@@ -44,11 +44,12 @@ else
 fi
 export CHECKPOINT=cts METHOD=baseline
 run /trial/route.tcl baseline
-if [[ $EXPERIMENT == gates* || $EXPERIMENT == group* || $EXPERIMENT == noop ]]; then
+if [[ $EXPERIMENT == gates* || $EXPERIMENT == group* || $EXPERIMENT == sync* || $EXPERIMENT == noop ]]; then
     limit=${EXPERIMENT#gates}
     extra=()
     if [[ $EXPERIMENT == noop ]]; then limit=0; fi
     if [[ $EXPERIMENT == group* ]]; then limit=4; extra=(--per-group); fi
+    if [[ $EXPERIMENT == sync* ]]; then limit=16; extra=(--synchronous-only --per-group); fi
     python3 "$trial/rank_gates.py" work/baseline-paths.json source/Enablements/NanGate45/lef/NangateOpenCellLibrary.macro.mod.lef --limit "$limit" "${extra[@]}" > work/changes.tsv
     run /trial/change_drive.tcl changes
     export CHECKPOINT=changed METHOD=$EXPERIMENT

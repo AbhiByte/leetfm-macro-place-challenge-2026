@@ -7,13 +7,15 @@ import json
 import re
 
 
-def select(report, lef, limit, per_group=False):
+def select(report, lef, limit, per_group=False, synchronous_only=False):
     available = set(re.findall(r"^MACRO\s+(\S+)", lef.read_text(), re.MULTILINE))
     logic = re.compile(r"(AND\d*|OR\d*|AOI\d+|OAI\d+|BUF|INV|MUX\d+|NAND\d+|NOR\d+|XNOR\d+|XOR\d+)_X(\d+)")
     scores = defaultdict(float)
     groups = defaultdict(lambda: defaultdict(float))
     changes = {}
     for path in json.loads(report.read_text())["checks"]:
+        if synchronous_only and path["path_group"] != path["target_clock"]:
+            continue
         if path["slack"] >= 0:
             continue
         pins = path["source_path"]
@@ -45,6 +47,7 @@ if __name__ == "__main__":
     p.add_argument("lef", type=Path)
     p.add_argument("--limit", type=int, default=16)
     p.add_argument("--per-group", action="store_true")
+    p.add_argument("--synchronous-only", action="store_true")
     a = p.parse_args()
-    for row in select(a.report, a.lef, a.limit, a.per_group):
+    for row in select(a.report, a.lef, a.limit, a.per_group, a.synchronous_only):
         print(*row, sep="\t")
