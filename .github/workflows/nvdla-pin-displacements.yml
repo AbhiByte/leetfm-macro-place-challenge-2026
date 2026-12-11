@@ -9,7 +9,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        step: ["0", "1.5", "3", "6"]
+        step: ["guide1", "guide2", "matched", "12"]
     env:
       DESIGN: nvdla
       EXPERIMENT: pin_displacement
