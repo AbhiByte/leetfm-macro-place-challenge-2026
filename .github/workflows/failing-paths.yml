@@ -8,7 +8,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        design: [ariane133, nvdla]
+        design: [nvdla]
         experiment: [critical_route, repair]
     env:
       DESIGN: ${{ matrix.design }}

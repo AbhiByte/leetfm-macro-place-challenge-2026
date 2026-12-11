@@ -11,4 +11,5 @@ if {$family eq "nvdla"} {
 set_wire_rc -signal -layer metal3
 set_wire_rc -clock -layer metal5
 set_propagated_clock [all_clocks]
+if {$family eq "nvdla" && [llength [[ord::get_db_block] getTrackGrids]] == 0} { make_tracks }
 set_routing_layers -signal metal2-metal10 -clock metal3-metal10
