@@ -1,0 +1,42 @@
+name: Matched grid-aligned detailed routing
+on:
+  push:
+    branches: [codex/validate-physical-route]
+jobs:
+  route:
+    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        arm: [baseline, short]
+    timeout-minutes: 180
+    env:
+      ARM: ${{ matrix.arm }}
+      WITH_CTS: 1
+    steps:
+      - uses: actions/checkout@v4
+      - name: Prepare and verify the paired physical inputs
+        run: |
+          set -euo pipefail
+          url=https://raw.githubusercontent.com/partcleda/MacroPlacement/45a721d01dfe56fc4800b95da52e9b4193b76d04
+          for f in Enablements/NanGate45/lef/{NangateOpenCellLibrary.tech,NangateOpenCellLibrary.macro.mod,fakeram45_256x16}.lef Enablements/NanGate45/lib/{NangateOpenCellLibrary_typical,fakeram45_256x16}.lib Flows/NanGate45/ariane133/{constraints/ariane.sdc,def/Util_51/manual_floorplan.def}; do
+            mkdir -p "source/$(dirname "$f")"
+            curl --retry 3 --fail -sSL "$url/$f" -o "source/$f"
+          done
+          mkdir -p "work/$ARM"
+          cp source/Flows/NanGate45/ariane133/def/Util_51/manual_floorplan.def "work/$ARM/placement.def"
+          patch "work/$ARM/placement.def" "test/diagnostic/ariane133_route/ci/$ARM.patch"
+          if [[ $ARM == baseline ]]; then sha=4bc21ed5367920673ba8c3d02c9e0b86211d2b95310dd68325b9791b8b53c4dc; else sha=bc336d73f13a514e80976a22cb81ac0e65ad58217d394f5de872853c93cf688d; fi
+          echo "$sha  work/$ARM/placement.def" | sha256sum -c -
+      - name: Run OpenROAD through detailed routing and RC extraction
+        run: |
+          set -o pipefail
+          docker run --rm -e ARM -e WITH_CTS -v "$PWD/source:/source:ro" -v "$PWD/work:/work" -v "$PWD/test/diagnostic/ariane133_route/ci/detail.tcl:/detail.tcl:ro" openroad/orfs@sha256:28d98a8139c5091ea04ea367f86bf49bc197ec943e0a3c72cc8c7f141e8df9a9 /OpenROAD-flow-scripts/tools/install/OpenROAD/bin/openroad -threads 2 -exit /detail.tcl 2>&1 | tee "work/$ARM/openroad.log"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: detailed-route-${{ matrix.arm }}
+          path: |
+            work/*/openroad.log
+            work/*/detail.drc
+          retention-days: 7

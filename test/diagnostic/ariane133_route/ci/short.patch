@@ -1,0 +1,543 @@
+--- original.def
++++ placement.def
+@@ -2337,407 +2337,407 @@
+ GCELLGRID Y 0 DO 2 STEP 140 ;
+ 
+ COMPONENTS 89221 ;
+-- i_cache_subsystem/i_icache/sram_block\[0\].data_sram/macro_mem\[0\].i_ram fakeram45_256x16 + PLACED ( 1680 44780 ) N
++- i_cache_subsystem/i_icache/sram_block\[0\].data_sram/macro_mem\[0\].i_ram fakeram45_256x16 + FIXED ( 2020210 2328400 ) N
+   + HALO 10000 10000 10000 10000
+  ;
+-- i_cache_subsystem/i_icache/sram_block\[0\].data_sram/macro_mem\[1\].i_ram fakeram45_256x16 + PLACED ( 120200 44780 ) FN
++- i_cache_subsystem/i_icache/sram_block\[0\].data_sram/macro_mem\[1\].i_ram fakeram45_256x16 + FIXED ( 29760 2267100 ) N
+   + HALO 10000 10000 10000 10000
+  ;
+-- i_cache_subsystem/i_icache/sram_block\[0\].data_sram/macro_mem\[2\].i_ram fakeram45_256x16 + PLACED ( 238720 44780 ) N
++- i_cache_subsystem/i_icache/sram_block\[0\].data_sram/macro_mem\[2\].i_ram fakeram45_256x16 + FIXED ( 1437660 2268310 ) N
+   + HALO 10000 10000 10000 10000
+  ;
+-- i_cache_subsystem/i_icache/sram_block\[0\].data_sram/macro_mem\[3\].i_ram fakeram45_256x16 + PLACED ( 357240 44780 ) FN
++- i_cache_subsystem/i_icache/sram_block\[0\].data_sram/macro_mem\[3\].i_ram fakeram45_256x16 + FIXED ( 452320 2294400 ) N
+   + HALO 10000 10000 10000 10000
+  ;
+-- i_cache_subsystem/i_icache/sram_block\[0\].data_sram/macro_mem\[4\].i_ram fakeram45_256x16 + PLACED ( 1680 400360 ) N
++- i_cache_subsystem/i_icache/sram_block\[0\].data_sram/macro_mem\[4\].i_ram fakeram45_256x16 + FIXED ( 1442740 2001500 ) N
+   + HALO 10000 10000 10000 10000
+  ;
+-- i_cache_subsystem/i_icache/sram_block\[0\].data_sram/macro_mem\[5\].i_ram fakeram45_256x16 + PLACED ( 120200 400360 ) FN
++- i_cache_subsystem/i_icache/sram_block\[0\].data_sram/macro_mem\[5\].i_ram fakeram45_256x16 + FIXED ( 1131140 2268310 ) N
+   + HALO 10000 10000 10000 10000
+  ;
+-- i_cache_subsystem/i_icache/sram_block\[0\].data_sram/macro_mem\[6\].i_ram fakeram45_256x16 + PLACED ( 238720 400360 ) N
++- i_cache_subsystem/i_icache/sram_block\[0\].data_sram/macro_mem\[6\].i_ram fakeram45_256x16 + FIXED ( 1903920 2253500 ) N
+   + HALO 10000 10000 10000 10000
+  ;
+-- i_cache_subsystem/i_icache/sram_block\[0\].data_sram/macro_mem\[7\].i_ram fakeram45_256x16 + PLACED ( 357240 400360 ) FN
++- i_cache_subsystem/i_icache/sram_block\[0\].data_sram/macro_mem\[7\].i_ram fakeram45_256x16 + FIXED ( 986980 2267100 ) N
+   + HALO 10000 10000 10000 10000
+  ;
+-- i_cache_subsystem/i_icache/sram_block\[0\].tag_sram/macro_mem\[0\].i_ram fakeram45_256x16 + PLACED ( 120200 755920 ) FN
++- i_cache_subsystem/i_icache/sram_block\[0\].tag_sram/macro_mem\[0\].i_ram fakeram45_256x16 + FIXED ( 19260 656400 ) N
+   + HALO 10000 10000 10000 10000
+  ;
+-- i_cache_subsystem/i_icache/sram_block\[0\].tag_sram/macro_mem\[1\].i_ram fakeram45_256x16 + PLACED ( 238720 755920 ) N
++- i_cache_subsystem/i_icache/sram_block\[0\].tag_sram/macro_mem\[1\].i_ram fakeram45_256x16 + FIXED ( 19260 962000 ) N
+   + HALO 10000 10000 10000 10000
+  ;
+-- i_cache_subsystem/i_icache/sram_block\[0\].tag_sram/macro_mem\[2\].i_ram fakeram45_256x16 + PLACED ( 357240 755920 ) FN
++- i_cache_subsystem/i_icache/sram_block\[0\].tag_sram/macro_mem\[2\].i_ram fakeram45_256x16 + FIXED ( 19260 337200 ) S
+   + HALO 10000 10000 10000 10000
+  ;
+-- i_cache_subsystem/i_icache/sram_block\[1\].data_sram/macro_mem\[0\].i_ram fakeram45_256x16 + PLACED ( 594280 44780 ) N
++- i_cache_subsystem/i_icache/sram_block\[1\].data_sram/macro_mem\[0\].i_ram fakeram45_256x16 + FIXED ( 2378910 2600810 ) N
+   + HALO 10000 10000 10000 10000
+  ;
+-- i_cache_subsystem/i_icache/sram_block\[1\].data_sram/macro_mem\[1\].i_ram fakeram45_256x16 + PLACED ( 712800 44780 ) FN
++- i_cache_subsystem/i_icache/sram_block\[1\].data_sram/macro_mem\[1\].i_ram fakeram45_256x16 + FIXED ( 177340 2268310 ) S
+   + HALO 10000 10000 10000 10000
+  ;
+-- i_cache_subsystem/i_icache/sram_block\[1\].data_sram/macro_mem\[2\].i_ram fakeram45_256x16 + PLACED ( 831320 44780 ) N
++- i_cache_subsystem/i_icache/sram_block\[1\].data_sram/macro_mem\[2\].i_ram fakeram45_256x16 + FIXED ( 1280480 2334000 ) N
+   + HALO 10000 10000 10000 10000
+  ;
+-- i_cache_subsystem/i_icache/sram_block\[1\].data_sram/macro_mem\[3\].i_ram fakeram45_256x16 + PLACED ( 949840 44780 ) FN
++- i_cache_subsystem/i_icache/sram_block\[1\].data_sram/macro_mem\[3\].i_ram fakeram45_256x16 + FIXED ( 336940 2268310 ) S
+   + HALO 10000 10000 10000 10000
+  ;
+-- i_cache_subsystem/i_icache/sram_block\[1\].data_sram/macro_mem\[4\].i_ram fakeram45_256x16 + PLACED ( 594280 400360 ) N
++- i_cache_subsystem/i_icache/sram_block\[1\].data_sram/macro_mem\[4\].i_ram fakeram45_256x16 + FIXED ( 1615120 2268310 ) N
+   + HALO 10000 10000 10000 10000
+  ;
+-- i_cache_subsystem/i_icache/sram_block\[1\].data_sram/macro_mem\[5\].i_ram fakeram45_256x16 + PLACED ( 712800 400360 ) FN
++- i_cache_subsystem/i_icache/sram_block\[1\].data_sram/macro_mem\[5\].i_ram fakeram45_256x16 + FIXED ( 815220 2268310 ) N
+   + HALO 10000 10000 10000 10000
+  ;
+-- i_cache_subsystem/i_icache/sram_block\[1\].data_sram/macro_mem\[6\].i_ram fakeram45_256x16 + PLACED ( 831320 400360 ) N
++- i_cache_subsystem/i_icache/sram_block\[1\].data_sram/macro_mem\[6\].i_ram fakeram45_256x16 + FIXED ( 1770920 2268310 ) N
+   + HALO 10000 10000 10000 10000
+  ;
+-- i_cache_subsystem/i_icache/sram_block\[1\].data_sram/macro_mem\[7\].i_ram fakeram45_256x16 + PLACED ( 949840 400360 ) FN
++- i_cache_subsystem/i_icache/sram_block\[1\].data_sram/macro_mem\[7\].i_ram fakeram45_256x16 + FIXED ( 496540 2600810 ) N
+   + HALO 10000 10000 10000 10000
+  ;
+-- i_cache_subsystem/i_icache/sram_block\[1\].tag_sram/macro_mem\[0\].i_ram fakeram45_256x16 + PLACED ( 712800 755920 ) FN
++- i_cache_subsystem/i_icache/sram_block\[1\].tag_sram/macro_mem\[0\].i_ram fakeram45_256x16 + FIXED ( 176200 348800 ) N
+   + HALO 10000 10000 10000 10000
+  ;
+-- i_cache_subsystem/i_icache/sram_block\[1\].tag_sram/macro_mem\[1\].i_ram fakeram45_256x16 + PLACED ( 831320 755920 ) N
++- i_cache_subsystem/i_icache/sram_block\[1\].tag_sram/macro_mem\[1\].i_ram fakeram45_256x16 + FIXED ( 176200 976000 ) N
+   + HALO 10000 10000 10000 10000
+  ;
+-- i_cache_subsystem/i_icache/sram_block\[1\].tag_sram/macro_mem\[2\].i_ram fakeram45_256x16 + PLACED ( 949840 755920 ) FN
++- i_cache_subsystem/i_icache/sram_block\[1\].tag_sram/macro_mem\[2\].i_ram fakeram45_256x16 + FIXED ( 25340 26800 ) N
+   + HALO 10000 10000 10000 10000
+  ;
+-- i_cache_subsystem/i_icache/sram_block\[2\].data_sram/macro_mem\[0\].i_ram fakeram45_256x16 + PLACED ( 1186860 44780 ) N
++- i_cache_subsystem/i_icache/sram_block\[2\].data_sram/macro_mem\[0\].i_ram fakeram45_256x16 + FIXED ( 2086710 2600810 ) N
+   + HALO 10000 10000 10000 10000
+  ;
+-- i_cache_subsystem/i_icache/sram_block\[2\].data_sram/macro_mem\[1\].i_ram fakeram45_256x16 + PLACED ( 1305380 44780 ) FN
++- i_cache_subsystem/i_icache/sram_block\[2\].data_sram/macro_mem\[1\].i_ram fakeram45_256x16 + FIXED ( 173920 2572000 ) N
+   + HALO 10000 10000 10000 10000
+  ;
+-- i_cache_subsystem/i_icache/sram_block\[2\].data_sram/macro_mem\[2\].i_ram fakeram45_256x16 + PLACED ( 1423900 44780 ) N
++- i_cache_subsystem/i_icache/sram_block\[2\].data_sram/macro_mem\[2\].i_ram fakeram45_256x16 + FIXED ( 1289600 2600810 ) N
+   + HALO 10000 10000 10000 10000
+  ;
+-- i_cache_subsystem/i_icache/sram_block\[2\].data_sram/macro_mem\[3\].i_ram fakeram45_256x16 + PLACED ( 1542420 44780 ) FN
++- i_cache_subsystem/i_icache/sram_block\[2\].data_sram/macro_mem\[3\].i_ram fakeram45_256x16 + FIXED ( 330480 2599600 ) N
+   + HALO 10000 10000 10000 10000
+  ;
+-- i_cache_subsystem/i_icache/sram_block\[2\].data_sram/macro_mem\[4\].i_ram fakeram45_256x16 + PLACED ( 1186860 400360 ) N
++- i_cache_subsystem/i_icache/sram_block\[2\].data_sram/macro_mem\[4\].i_ram fakeram45_256x16 + FIXED ( 1448060 2600810 ) N
+   + HALO 10000 10000 10000 10000
+  ;
+-- i_cache_subsystem/i_icache/sram_block\[2\].data_sram/macro_mem\[5\].i_ram fakeram45_256x16 + PLACED ( 1305380 400360 ) FN
++- i_cache_subsystem/i_icache/sram_block\[2\].data_sram/macro_mem\[5\].i_ram fakeram45_256x16 + FIXED ( 967220 2586000 ) N
+   + HALO 10000 10000 10000 10000
+  ;
+-- i_cache_subsystem/i_icache/sram_block\[2\].data_sram/macro_mem\[6\].i_ram fakeram45_256x16 + PLACED ( 1423900 400360 ) N
++- i_cache_subsystem/i_icache/sram_block\[2\].data_sram/macro_mem\[6\].i_ram fakeram45_256x16 + FIXED ( 1794480 2600810 ) N
+   + HALO 10000 10000 10000 10000
+  ;
+-- i_cache_subsystem/i_icache/sram_block\[2\].data_sram/macro_mem\[7\].i_ram fakeram45_256x16 + PLACED ( 1542420 400360 ) FN
++- i_cache_subsystem/i_icache/sram_block\[2\].data_sram/macro_mem\[7\].i_ram fakeram45_256x16 + FIXED ( 608880 2294400 ) N
+   + HALO 10000 10000 10000 10000
+  ;
+-- i_cache_subsystem/i_icache/sram_block\[2\].tag_sram/macro_mem\[0\].i_ram fakeram45_256x16 + PLACED ( 1305380 755920 ) FN
++- i_cache_subsystem/i_icache/sram_block\[2\].tag_sram/macro_mem\[0\].i_ram fakeram45_256x16 + FIXED ( 336420 656400 ) N
+   + HALO 10000 10000 10000 10000
+  ;
+-- i_cache_subsystem/i_icache/sram_block\[2\].tag_sram/macro_mem\[1\].i_ram fakeram45_256x16 + PLACED ( 1423900 755920 ) N
++- i_cache_subsystem/i_icache/sram_block\[2\].tag_sram/macro_mem\[1\].i_ram fakeram45_256x16 + FIXED ( 176200 656400 ) N
+   + HALO 10000 10000 10000 10000
+  ;
+-- i_cache_subsystem/i_icache/sram_block\[2\].tag_sram/macro_mem\[2\].i_ram fakeram45_256x16 + PLACED ( 1542420 755920 ) FN
++- i_cache_subsystem/i_icache/sram_block\[2\].tag_sram/macro_mem\[2\].i_ram fakeram45_256x16 + FIXED ( 181900 26800 ) N
+   + HALO 10000 10000 10000 10000
+  ;
+-- i_cache_subsystem/i_icache/sram_block\[3\].data_sram/macro_mem\[0\].i_ram fakeram45_256x16 + PLACED ( 1779460 44780 ) N
++- i_cache_subsystem/i_icache/sram_block\[3\].data_sram/macro_mem\[0\].i_ram fakeram45_256x16 + FIXED ( 2245910 2594400 ) N
+   + HALO 10000 10000 10000 10000
+  ;
+-- i_cache_subsystem/i_icache/sram_block\[3\].data_sram/macro_mem\[1\].i_ram fakeram45_256x16 + PLACED ( 1897980 44780 ) FN
++- i_cache_subsystem/i_icache/sram_block\[3\].data_sram/macro_mem\[1\].i_ram fakeram45_256x16 + FIXED ( 19260 2572000 ) N
+   + HALO 10000 10000 10000 10000
+  ;
+-- i_cache_subsystem/i_icache/sram_block\[3\].data_sram/macro_mem\[2\].i_ram fakeram45_256x16 + PLACED ( 2016500 44780 ) N
++- i_cache_subsystem/i_icache/sram_block\[3\].data_sram/macro_mem\[2\].i_ram fakeram45_256x16 + FIXED ( 1124300 2600810 ) N
+   + HALO 10000 10000 10000 10000
+  ;
+-- i_cache_subsystem/i_icache/sram_block\[3\].data_sram/macro_mem\[3\].i_ram fakeram45_256x16 + PLACED ( 2135000 44780 ) FN
++- i_cache_subsystem/i_icache/sram_block\[3\].data_sram/macro_mem\[3\].i_ram fakeram45_256x16 + FIXED ( 486280 2002310 ) N
+   + HALO 10000 10000 10000 10000
+  ;
+-- i_cache_subsystem/i_icache/sram_block\[3\].data_sram/macro_mem\[4\].i_ram fakeram45_256x16 + PLACED ( 1779460 400360 ) N
++- i_cache_subsystem/i_icache/sram_block\[3\].data_sram/macro_mem\[4\].i_ram fakeram45_256x16 + FIXED ( 1613600 2586000 ) N
+   + HALO 10000 10000 10000 10000
+  ;
+-- i_cache_subsystem/i_icache/sram_block\[3\].data_sram/macro_mem\[5\].i_ram fakeram45_256x16 + PLACED ( 1897980 400360 ) FN
++- i_cache_subsystem/i_icache/sram_block\[3\].data_sram/macro_mem\[5\].i_ram fakeram45_256x16 + FIXED ( 811800 2566400 ) N
+   + HALO 10000 10000 10000 10000
+   + PROPERTY showBlockEdgeNum 0
+  ;
+-- i_cache_subsystem/i_icache/sram_block\[3\].data_sram/macro_mem\[6\].i_ram fakeram45_256x16 + PLACED ( 2016500 400360 ) N
++- i_cache_subsystem/i_icache/sram_block\[3\].data_sram/macro_mem\[6\].i_ram fakeram45_256x16 + FIXED ( 1927480 2600810 ) N
+   + HALO 10000 10000 10000 10000
+  ;
+-- i_cache_subsystem/i_icache/sram_block\[3\].data_sram/macro_mem\[7\].i_ram fakeram45_256x16 + PLACED ( 2135000 400360 ) FN
++- i_cache_subsystem/i_icache/sram_block\[3\].data_sram/macro_mem\[7\].i_ram fakeram45_256x16 + FIXED ( 658660 2600810 ) N
+   + HALO 10000 10000 10000 10000
+  ;
+-- i_cache_subsystem/i_icache/sram_block\[3\].tag_sram/macro_mem\[0\].i_ram fakeram45_256x16 + PLACED ( 1897980 755920 ) FN
++- i_cache_subsystem/i_icache/sram_block\[3\].tag_sram/macro_mem\[0\].i_ram fakeram45_256x16 + FIXED ( 334520 348800 ) N
+   + HALO 10000 10000 10000 10000
+  ;
+-- i_cache_subsystem/i_icache/sram_block\[3\].tag_sram/macro_mem\[1\].i_ram fakeram45_256x16 + PLACED ( 2016500 755920 ) N
++- i_cache_subsystem/i_icache/sram_block\[3\].tag_sram/macro_mem\[1\].i_ram fakeram45_256x16 + FIXED ( 70940 1269600 ) S
+   + HALO 10000 10000 10000 10000
+  ;
+-- i_cache_subsystem/i_icache/sram_block\[3\].tag_sram/macro_mem\[2\].i_ram fakeram45_256x16 + PLACED ( 2135000 755920 ) FN
++- i_cache_subsystem/i_icache/sram_block\[3\].tag_sram/macro_mem\[2\].i_ram fakeram45_256x16 + FIXED ( 339080 26400 ) N
+   + HALO 10000 10000 10000 10000
+  ;
+-- i_cache_subsystem/i_nbdcache/sram_block\[0\].data_sram/macro_mem\[0\].i_ram fakeram45_256x16 + PLACED ( 1680 2889340 ) N
++- i_cache_subsystem/i_nbdcache/sram_block\[0\].data_sram/macro_mem\[0\].i_ram fakeram45_256x16 + FIXED ( 2554490 1298000 ) N
+   + HALO 10000 10000 10000 10000
+  ;
+-- i_cache_subsystem/i_nbdcache/sram_block\[0\].data_sram/macro_mem\[1\].i_ram fakeram45_256x16 + PLACED ( 120200 2889340 ) FN
++- i_cache_subsystem/i_nbdcache/sram_block\[0\].data_sram/macro_mem\[1\].i_ram fakeram45_256x16 + FIXED ( 1728740 998000 ) N
+   + HALO 10000 10000 10000 10000
+  ;
+-- i_cache_subsystem/i_nbdcache/sram_block\[0\].data_sram/macro_mem\[2\].i_ram fakeram45_256x16 + PLACED ( 238720 2889340 ) N
++- i_cache_subsystem/i_nbdcache/sram_block\[0\].data_sram/macro_mem\[2\].i_ram fakeram45_256x16 + FIXED ( 1802460 1633600 ) N
+   + HALO 10000 10000 10000 10000
+  ;
+-- i_cache_subsystem/i_nbdcache/sram_block\[0\].data_sram/macro_mem\[3\].i_ram fakeram45_256x16 + PLACED ( 357240 2889340 ) FN
++- i_cache_subsystem/i_nbdcache/sram_block\[0\].data_sram/macro_mem\[3\].i_ram fakeram45_256x16 + FIXED ( 2432110 1642000 ) N
+   + HALO 10000 10000 10000 10000
+  ;
+-- i_cache_subsystem/i_nbdcache/sram_block\[0\].data_sram/macro_mem\[4\].i_ram fakeram45_256x16 + PLACED ( 1680 2533760 ) N
++- i_cache_subsystem/i_nbdcache/sram_block\[0\].data_sram/macro_mem\[4\].i_ram fakeram45_256x16 + FIXED ( 2397910 1326000 ) N
+   + HALO 10000 10000 10000 10000
+  ;
+-- i_cache_subsystem/i_nbdcache/sram_block\[0\].data_sram/macro_mem\[5\].i_ram fakeram45_256x16 + PLACED ( 120200 2533760 ) FN
++- i_cache_subsystem/i_nbdcache/sram_block\[0\].data_sram/macro_mem\[5\].i_ram fakeram45_256x16 + FIXED ( 1909620 376400 ) N
+   + HALO 10000 10000 10000 10000
+  ;
+-- i_cache_subsystem/i_nbdcache/sram_block\[0\].data_sram/macro_mem\[6\].i_ram fakeram45_256x16 + PLACED ( 238720 2533760 ) N
++- i_cache_subsystem/i_nbdcache/sram_block\[0\].data_sram/macro_mem\[6\].i_ram fakeram45_256x16 + FIXED ( 1494040 1600000 ) S
+   + HALO 10000 10000 10000 10000
+  ;
+-- i_cache_subsystem/i_nbdcache/sram_block\[0\].data_sram/macro_mem\[7\].i_ram fakeram45_256x16 + PLACED ( 357240 2533760 ) FN
++- i_cache_subsystem/i_nbdcache/sram_block\[0\].data_sram/macro_mem\[7\].i_ram fakeram45_256x16 + FIXED ( 2124830 1975600 ) N
+   + HALO 10000 10000 10000 10000
+  ;
+-- i_cache_subsystem/i_nbdcache/sram_block\[0\].tag_sram/macro_mem\[0\].i_ram fakeram45_256x16 + PLACED ( 120200 2178200 ) FN
++- i_cache_subsystem/i_nbdcache/sram_block\[0\].tag_sram/macro_mem\[0\].i_ram fakeram45_256x16 + FIXED ( 646260 656400 ) S
+   + HALO 10000 10000 10000 10000
+  ;
+-- i_cache_subsystem/i_nbdcache/sram_block\[0\].tag_sram/macro_mem\[1\].i_ram fakeram45_256x16 + PLACED ( 238720 2178200 ) N
++- i_cache_subsystem/i_nbdcache/sram_block\[0\].tag_sram/macro_mem\[1\].i_ram fakeram45_256x16 + FIXED ( 489700 337200 ) S
+   + HALO 10000 10000 10000 10000
+  ;
+-- i_cache_subsystem/i_nbdcache/sram_block\[0\].tag_sram/macro_mem\[2\].i_ram fakeram45_256x16 + PLACED ( 357240 2178200 ) FN
++- i_cache_subsystem/i_nbdcache/sram_block\[0\].tag_sram/macro_mem\[2\].i_ram fakeram45_256x16 + FIXED ( 1439180 331600 ) N
+   + HALO 10000 10000 10000 10000
+  ;
+-- i_cache_subsystem/i_nbdcache/sram_block\[1\].data_sram/macro_mem\[0\].i_ram fakeram45_256x16 + PLACED ( 594280 2889340 ) N
++- i_cache_subsystem/i_nbdcache/sram_block\[1\].data_sram/macro_mem\[0\].i_ram fakeram45_256x16 + FIXED ( 2711050 1298000 ) N
+   + HALO 10000 10000 10000 10000
+  ;
+-- i_cache_subsystem/i_nbdcache/sram_block\[1\].data_sram/macro_mem\[1\].i_ram fakeram45_256x16 + PLACED ( 712800 2889340 ) FN
++- i_cache_subsystem/i_nbdcache/sram_block\[1\].data_sram/macro_mem\[1\].i_ram fakeram45_256x16 + FIXED ( 1770160 1309200 ) N
+   + HALO 10000 10000 10000 10000
+  ;
+-- i_cache_subsystem/i_nbdcache/sram_block\[1\].data_sram/macro_mem\[2\].i_ram fakeram45_256x16 + PLACED ( 831320 2889340 ) N
++- i_cache_subsystem/i_nbdcache/sram_block\[1\].data_sram/macro_mem\[2\].i_ram fakeram45_256x16 + FIXED ( 1957110 1633600 ) N
+   + HALO 10000 10000 10000 10000
+  ;
+-- i_cache_subsystem/i_nbdcache/sram_block\[1\].data_sram/macro_mem\[3\].i_ram fakeram45_256x16 + PLACED ( 949840 2889340 ) FN
++- i_cache_subsystem/i_nbdcache/sram_block\[1\].data_sram/macro_mem\[3\].i_ram fakeram45_256x16 + FIXED ( 2435910 1953200 ) N
+   + HALO 10000 10000 10000 10000
+  ;
+-- i_cache_subsystem/i_nbdcache/sram_block\[1\].data_sram/macro_mem\[4\].i_ram fakeram45_256x16 + PLACED ( 594280 2533760 ) N
++- i_cache_subsystem/i_nbdcache/sram_block\[1\].data_sram/macro_mem\[4\].i_ram fakeram45_256x16 + FIXED ( 2241350 1309200 ) N
+   + HALO 10000 10000 10000 10000
+  ;
+-- i_cache_subsystem/i_nbdcache/sram_block\[1\].data_sram/macro_mem\[5\].i_ram fakeram45_256x16 + PLACED ( 712800 2533760 ) FN
++- i_cache_subsystem/i_nbdcache/sram_block\[1\].data_sram/macro_mem\[5\].i_ram fakeram45_256x16 + FIXED ( 1779280 687200 ) N
+   + HALO 10000 10000 10000 10000
+  ;
+-- i_cache_subsystem/i_nbdcache/sram_block\[1\].data_sram/macro_mem\[6\].i_ram fakeram45_256x16 + PLACED ( 831320 2533760 ) N
++- i_cache_subsystem/i_nbdcache/sram_block\[1\].data_sram/macro_mem\[6\].i_ram fakeram45_256x16 + FIXED ( 1572940 1989600 ) N
+   + HALO 10000 10000 10000 10000
+  ;
+-- i_cache_subsystem/i_nbdcache/sram_block\[1\].data_sram/macro_mem\[7\].i_ram fakeram45_256x16 + PLACED ( 949840 2533760 ) FN
++- i_cache_subsystem/i_nbdcache/sram_block\[1\].data_sram/macro_mem\[7\].i_ram fakeram45_256x16 + FIXED ( 2276310 1642000 ) N
+   + HALO 10000 10000 10000 10000
+  ;
+-- i_cache_subsystem/i_nbdcache/sram_block\[1\].tag_sram/macro_mem\[0\].i_ram fakeram45_256x16 + PLACED ( 712800 2178200 ) FN
++- i_cache_subsystem/i_nbdcache/sram_block\[1\].tag_sram/macro_mem\[0\].i_ram fakeram45_256x16 + FIXED ( 809520 656400 ) N
+   + HALO 10000 10000 10000 10000
+  ;
+-- i_cache_subsystem/i_nbdcache/sram_block\[1\].tag_sram/macro_mem\[1\].i_ram fakeram45_256x16 + PLACED ( 831320 2178200 ) N
++- i_cache_subsystem/i_nbdcache/sram_block\[1\].tag_sram/macro_mem\[1\].i_ram fakeram45_256x16 + FIXED ( 809520 345600 ) N
+   + HALO 10000 10000 10000 10000
+  ;
+-- i_cache_subsystem/i_nbdcache/sram_block\[1\].tag_sram/macro_mem\[2\].i_ram fakeram45_256x16 + PLACED ( 949840 2178200 ) FN
++- i_cache_subsystem/i_nbdcache/sram_block\[1\].tag_sram/macro_mem\[2\].i_ram fakeram45_256x16 + FIXED ( 1281860 345600 ) N
+   + HALO 10000 10000 10000 10000
+  ;
+-- i_cache_subsystem/i_nbdcache/sram_block\[2\].data_sram/macro_mem\[0\].i_ram fakeram45_256x16 + PLACED ( 1186860 2889340 ) N
++- i_cache_subsystem/i_nbdcache/sram_block\[2\].data_sram/macro_mem\[0\].i_ram fakeram45_256x16 + FIXED ( 2571570 986800 ) N
+   + HALO 10000 10000 10000 10000
+  ;
+-- i_cache_subsystem/i_nbdcache/sram_block\[2\].data_sram/macro_mem\[1\].i_ram fakeram45_256x16 + PLACED ( 1305380 2889340 ) FN
++- i_cache_subsystem/i_nbdcache/sram_block\[2\].data_sram/macro_mem\[1\].i_ram fakeram45_256x16 + FIXED ( 1884540 998000 ) N
+   + HALO 10000 10000 10000 10000
+  ;
+-- i_cache_subsystem/i_nbdcache/sram_block\[2\].data_sram/macro_mem\[2\].i_ram fakeram45_256x16 + PLACED ( 1423900 2889340 ) N
++- i_cache_subsystem/i_nbdcache/sram_block\[2\].data_sram/macro_mem\[2\].i_ram fakeram45_256x16 + FIXED ( 1726460 1928000 ) N
+   + HALO 10000 10000 10000 10000
+   + PROPERTY showBlockEdgeNum 0
+  ;
+-- i_cache_subsystem/i_nbdcache/sram_block\[2\].data_sram/macro_mem\[3\].i_ram fakeram45_256x16 + PLACED ( 1542420 2889340 ) FN
++- i_cache_subsystem/i_nbdcache/sram_block\[2\].data_sram/macro_mem\[3\].i_ram fakeram45_256x16 + FIXED ( 2368290 2283600 ) N
+   + HALO 10000 10000 10000 10000
+  ;
+-- i_cache_subsystem/i_nbdcache/sram_block\[2\].data_sram/macro_mem\[4\].i_ram fakeram45_256x16 + PLACED ( 1186860 2533760 ) N
++- i_cache_subsystem/i_nbdcache/sram_block\[2\].data_sram/macro_mem\[4\].i_ram fakeram45_256x16 + FIXED ( 2415390 1012000 ) N
+   + HALO 10000 10000 10000 10000
+  ;
+-- i_cache_subsystem/i_nbdcache/sram_block\[2\].data_sram/macro_mem\[5\].i_ram fakeram45_256x16 + PLACED ( 1305380 2533760 ) FN
++- i_cache_subsystem/i_nbdcache/sram_block\[2\].data_sram/macro_mem\[5\].i_ram fakeram45_256x16 + FIXED ( 1936220 687200 ) N
+   + HALO 10000 10000 10000 10000
+  ;
+-- i_cache_subsystem/i_nbdcache/sram_block\[2\].data_sram/macro_mem\[6\].i_ram fakeram45_256x16 + PLACED ( 1423900 2533760 ) N
++- i_cache_subsystem/i_nbdcache/sram_block\[2\].data_sram/macro_mem\[6\].i_ram fakeram45_256x16 + FIXED ( 1349120 1412800 ) N
+   + HALO 10000 10000 10000 10000
+  ;
+-- i_cache_subsystem/i_nbdcache/sram_block\[2\].data_sram/macro_mem\[7\].i_ram fakeram45_256x16 + PLACED ( 1542420 2533760 ) FN
++- i_cache_subsystem/i_nbdcache/sram_block\[2\].data_sram/macro_mem\[7\].i_ram fakeram45_256x16 + FIXED ( 2751670 1642000 ) N
+   + HALO 10000 10000 10000 10000
+  ;
+-- i_cache_subsystem/i_nbdcache/sram_block\[2\].tag_sram/macro_mem\[0\].i_ram fakeram45_256x16 + PLACED ( 1305380 2178200 ) FN
++- i_cache_subsystem/i_nbdcache/sram_block\[2\].tag_sram/macro_mem\[0\].i_ram fakeram45_256x16 + FIXED ( 1134420 656400 ) N
+   + HALO 10000 10000 10000 10000
+  ;
+-- i_cache_subsystem/i_nbdcache/sram_block\[2\].tag_sram/macro_mem\[1\].i_ram fakeram45_256x16 + PLACED ( 1423900 2178200 ) N
++- i_cache_subsystem/i_nbdcache/sram_block\[2\].tag_sram/macro_mem\[1\].i_ram fakeram45_256x16 + FIXED ( 495780 26400 ) S
+   + HALO 10000 10000 10000 10000
+  ;
+-- i_cache_subsystem/i_nbdcache/sram_block\[2\].tag_sram/macro_mem\[2\].i_ram fakeram45_256x16 + PLACED ( 1542420 2178200 ) FN
++- i_cache_subsystem/i_nbdcache/sram_block\[2\].tag_sram/macro_mem\[2\].i_ram fakeram45_256x16 + FIXED ( 1435760 26400 ) N
+   + HALO 10000 10000 10000 10000
+  ;
+-- i_cache_subsystem/i_nbdcache/sram_block\[3\].data_sram/macro_mem\[0\].i_ram fakeram45_256x16 + PLACED ( 1779460 2889340 ) N
++- i_cache_subsystem/i_nbdcache/sram_block\[3\].data_sram/macro_mem\[0\].i_ram fakeram45_256x16 + FIXED ( 2751670 1026000 ) N
+   + HALO 10000 10000 10000 10000
+  ;
+-- i_cache_subsystem/i_nbdcache/sram_block\[3\].data_sram/macro_mem\[1\].i_ram fakeram45_256x16 + PLACED ( 1897980 2889340 ) FN
++- i_cache_subsystem/i_nbdcache/sram_block\[3\].data_sram/macro_mem\[1\].i_ram fakeram45_256x16 + FIXED ( 1925200 1309200 ) N
+   + HALO 10000 10000 10000 10000
+  ;
+-- i_cache_subsystem/i_nbdcache/sram_block\[3\].data_sram/macro_mem\[2\].i_ram fakeram45_256x16 + PLACED ( 2016500 2889340 ) N
++- i_cache_subsystem/i_nbdcache/sram_block\[3\].data_sram/macro_mem\[2\].i_ram fakeram45_256x16 + FIXED ( 1894040 1928700 ) N
+   + HALO 10000 10000 10000 10000
+  ;
+-- i_cache_subsystem/i_nbdcache/sram_block\[3\].data_sram/macro_mem\[3\].i_ram fakeram45_256x16 + PLACED ( 2135000 2889340 ) FN
++- i_cache_subsystem/i_nbdcache/sram_block\[3\].data_sram/macro_mem\[3\].i_ram fakeram45_256x16 + FIXED ( 2547270 2241600 ) N
+   + HALO 10000 10000 10000 10000
+  ;
+-- i_cache_subsystem/i_nbdcache/sram_block\[3\].data_sram/macro_mem\[4\].i_ram fakeram45_256x16 + PLACED ( 1779460 2533760 ) N
++- i_cache_subsystem/i_nbdcache/sram_block\[3\].data_sram/macro_mem\[4\].i_ram fakeram45_256x16 + FIXED ( 2252010 687200 ) N
+   + HALO 10000 10000 10000 10000
+  ;
+-- i_cache_subsystem/i_nbdcache/sram_block\[3\].data_sram/macro_mem\[5\].i_ram fakeram45_256x16 + PLACED ( 1897980 2533760 ) FN
++- i_cache_subsystem/i_nbdcache/sram_block\[3\].data_sram/macro_mem\[5\].i_ram fakeram45_256x16 + FIXED ( 2066190 376400 ) N
+   + HALO 10000 10000 10000 10000
+  ;
+-- i_cache_subsystem/i_nbdcache/sram_block\[3\].data_sram/macro_mem\[6\].i_ram fakeram45_256x16 + PLACED ( 2016500 2533760 ) N
++- i_cache_subsystem/i_nbdcache/sram_block\[3\].data_sram/macro_mem\[6\].i_ram fakeram45_256x16 + FIXED ( 1206240 1715200 ) N
+   + HALO 10000 10000 10000 10000
+  ;
+-- i_cache_subsystem/i_nbdcache/sram_block\[3\].data_sram/macro_mem\[7\].i_ram fakeram45_256x16 + PLACED ( 2135000 2533760 ) FN
++- i_cache_subsystem/i_nbdcache/sram_block\[3\].data_sram/macro_mem\[7\].i_ram fakeram45_256x16 + FIXED ( 2751670 2285700 ) N
+   + HALO 10000 10000 10000 10000
+  ;
+-- i_cache_subsystem/i_nbdcache/sram_block\[3\].tag_sram/macro_mem\[0\].i_ram fakeram45_256x16 + PLACED ( 1897980 2178200 ) FN
++- i_cache_subsystem/i_nbdcache/sram_block\[3\].tag_sram/macro_mem\[0\].i_ram fakeram45_256x16 + FIXED ( 979760 667600 ) N
+   + HALO 10000 10000 10000 10000
+   + PROPERTY showBlockEdgeNum 0
+  ;
+-- i_cache_subsystem/i_nbdcache/sram_block\[3\].tag_sram/macro_mem\[1\].i_ram fakeram45_256x16 + PLACED ( 2016500 2178200 ) N
++- i_cache_subsystem/i_nbdcache/sram_block\[3\].tag_sram/macro_mem\[1\].i_ram fakeram45_256x16 + FIXED ( 807620 26400 ) N
+   + HALO 10000 10000 10000 10000
+  ;
+-- i_cache_subsystem/i_nbdcache/sram_block\[3\].tag_sram/macro_mem\[2\].i_ram fakeram45_256x16 + PLACED ( 2135000 2178200 ) FN
++- i_cache_subsystem/i_nbdcache/sram_block\[3\].tag_sram/macro_mem\[2\].i_ram fakeram45_256x16 + FIXED ( 1276540 26400 ) N
+   + HALO 10000 10000 10000 10000
+  ;
+-- i_cache_subsystem/i_nbdcache/sram_block\[4\].data_sram/macro_mem\[0\].i_ram fakeram45_256x16 + PLACED ( 2372040 2889340 ) N
++- i_cache_subsystem/i_nbdcache/sram_block\[4\].data_sram/macro_mem\[0\].i_ram fakeram45_256x16 + FIXED ( 2729650 720800 ) N
+   + HALO 10000 10000 10000 10000
+  ;
+-- i_cache_subsystem/i_nbdcache/sram_block\[4\].data_sram/macro_mem\[1\].i_ram fakeram45_256x16 + PLACED ( 2490560 2889340 ) FN
++- i_cache_subsystem/i_nbdcache/sram_block\[4\].data_sram/macro_mem\[1\].i_ram fakeram45_256x16 + FIXED ( 1193840 986480 ) N
+   + HALO 10000 10000 10000 10000
+  ;
+-- i_cache_subsystem/i_nbdcache/sram_block\[4\].data_sram/macro_mem\[2\].i_ram fakeram45_256x16 + PLACED ( 2609080 2889340 ) N
++- i_cache_subsystem/i_nbdcache/sram_block\[4\].data_sram/macro_mem\[2\].i_ram fakeram45_256x16 + FIXED ( 1194470 1402300 ) N
+   + HALO 10000 10000 10000 10000
+  ;
+-- i_cache_subsystem/i_nbdcache/sram_block\[4\].data_sram/macro_mem\[3\].i_ram fakeram45_256x16 + PLACED ( 2727600 2889340 ) FN
++- i_cache_subsystem/i_nbdcache/sram_block\[4\].data_sram/macro_mem\[3\].i_ram fakeram45_256x16 + FIXED ( 2501270 2543300 ) N
+   + HALO 10000 10000 10000 10000
+  ;
+-- i_cache_subsystem/i_nbdcache/sram_block\[4\].data_sram/macro_mem\[4\].i_ram fakeram45_256x16 + PLACED ( 2372040 2533760 ) N
++- i_cache_subsystem/i_nbdcache/sram_block\[4\].data_sram/macro_mem\[4\].i_ram fakeram45_256x16 + FIXED ( 2394110 390400 ) N
+   + HALO 10000 10000 10000 10000
+  ;
+-- i_cache_subsystem/i_nbdcache/sram_block\[4\].data_sram/macro_mem\[5\].i_ram fakeram45_256x16 + PLACED ( 2490560 2533760 ) FN
++- i_cache_subsystem/i_nbdcache/sram_block\[4\].data_sram/macro_mem\[5\].i_ram fakeram45_256x16 + FIXED ( 1753820 376400 ) N
+   + HALO 10000 10000 10000 10000
+  ;
+-- i_cache_subsystem/i_nbdcache/sram_block\[4\].data_sram/macro_mem\[6\].i_ram fakeram45_256x16 + PLACED ( 2609080 2533760 ) N
++- i_cache_subsystem/i_nbdcache/sram_block\[4\].data_sram/macro_mem\[6\].i_ram fakeram45_256x16 + FIXED ( 1050820 1632600 ) N
+   + HALO 10000 10000 10000 10000
+  ;
+-- i_cache_subsystem/i_nbdcache/sram_block\[4\].data_sram/macro_mem\[7\].i_ram fakeram45_256x16 + PLACED ( 2727600 2533760 ) FN
++- i_cache_subsystem/i_nbdcache/sram_block\[4\].data_sram/macro_mem\[7\].i_ram fakeram45_256x16 + FIXED ( 2746770 2600810 ) N
+   + HALO 10000 10000 10000 10000
+  ;
+-- i_cache_subsystem/i_nbdcache/sram_block\[4\].tag_sram/macro_mem\[0\].i_ram fakeram45_256x16 + PLACED ( 2490560 2178200 ) FN
++- i_cache_subsystem/i_nbdcache/sram_block\[4\].tag_sram/macro_mem\[0\].i_ram fakeram45_256x16 + FIXED ( 877300 962000 ) N
+   + HALO 10000 10000 10000 10000
+  ;
+-- i_cache_subsystem/i_nbdcache/sram_block\[4\].tag_sram/macro_mem\[1\].i_ram fakeram45_256x16 + PLACED ( 2609080 2178200 ) N
++- i_cache_subsystem/i_nbdcache/sram_block\[4\].tag_sram/macro_mem\[1\].i_ram fakeram45_256x16 + FIXED ( 969500 345600 ) N
+   + HALO 10000 10000 10000 10000
+  ;
+-- i_cache_subsystem/i_nbdcache/sram_block\[4\].tag_sram/macro_mem\[2\].i_ram fakeram45_256x16 + PLACED ( 2727600 2178200 ) FN
++- i_cache_subsystem/i_nbdcache/sram_block\[4\].tag_sram/macro_mem\[2\].i_ram fakeram45_256x16 + FIXED ( 1750780 65600 ) N
+   + HALO 10000 10000 10000 10000
+  ;
+-- i_cache_subsystem/i_nbdcache/sram_block\[5\].data_sram/macro_mem\[0\].i_ram fakeram45_256x16 + PLACED ( 2372040 1822620 ) N
++- i_cache_subsystem/i_nbdcache/sram_block\[5\].data_sram/macro_mem\[0\].i_ram fakeram45_256x16 + FIXED ( 2259990 998000 ) N
+   + HALO 10000 10000 10000 10000
+  ;
+-- i_cache_subsystem/i_nbdcache/sram_block\[5\].data_sram/macro_mem\[1\].i_ram fakeram45_256x16 + PLACED ( 2490560 1822620 ) FN
++- i_cache_subsystem/i_nbdcache/sram_block\[5\].data_sram/macro_mem\[1\].i_ram fakeram45_256x16 + FIXED ( 1338620 964800 ) S
+   + HALO 10000 10000 10000 10000
+  ;
+-- i_cache_subsystem/i_nbdcache/sram_block\[5\].data_sram/macro_mem\[2\].i_ram fakeram45_256x16 + PLACED ( 2609080 1822620 ) N
++- i_cache_subsystem/i_nbdcache/sram_block\[5\].data_sram/macro_mem\[2\].i_ram fakeram45_256x16 + FIXED ( 994340 1944800 ) N
+   + HALO 10000 10000 10000 10000
+  ;
+-- i_cache_subsystem/i_nbdcache/sram_block\[5\].data_sram/macro_mem\[3\].i_ram fakeram45_256x16 + PLACED ( 2727600 1822620 ) FN
++- i_cache_subsystem/i_nbdcache/sram_block\[5\].data_sram/macro_mem\[3\].i_ram fakeram45_256x16 + FIXED ( 2277230 1951100 ) N
+   + HALO 10000 10000 10000 10000
+  ;
+-- i_cache_subsystem/i_nbdcache/sram_block\[5\].data_sram/macro_mem\[4\].i_ram fakeram45_256x16 + PLACED ( 2372040 1467060 ) N
++- i_cache_subsystem/i_nbdcache/sram_block\[5\].data_sram/macro_mem\[4\].i_ram fakeram45_256x16 + FIXED ( 2408950 701200 ) N
+   + HALO 10000 10000 10000 10000
+  ;
+-- i_cache_subsystem/i_nbdcache/sram_block\[5\].data_sram/macro_mem\[5\].i_ram fakeram45_256x16 + PLACED ( 2490560 1467060 ) FN
++- i_cache_subsystem/i_nbdcache/sram_block\[5\].data_sram/macro_mem\[5\].i_ram fakeram45_256x16 + FIXED ( 1598160 387600 ) S
+   + HALO 10000 10000 10000 10000
+  ;
+-- i_cache_subsystem/i_nbdcache/sram_block\[5\].data_sram/macro_mem\[6\].i_ram fakeram45_256x16 + PLACED ( 2609080 1467060 ) N
++- i_cache_subsystem/i_nbdcache/sram_block\[5\].data_sram/macro_mem\[6\].i_ram fakeram45_256x16 + FIXED ( 827140 1965100 ) N
+   + HALO 10000 10000 10000 10000
+  ;
+-- i_cache_subsystem/i_nbdcache/sram_block\[5\].data_sram/macro_mem\[7\].i_ram fakeram45_256x16 + PLACED ( 2727600 1467060 ) FN
++- i_cache_subsystem/i_nbdcache/sram_block\[5\].data_sram/macro_mem\[7\].i_ram fakeram45_256x16 + FIXED ( 2743730 1974500 ) N
+   + HALO 10000 10000 10000 10000
+   + PROPERTY showBlockEdgeNum 0
+  ;
+-- i_cache_subsystem/i_nbdcache/sram_block\[5\].tag_sram/macro_mem\[0\].i_ram fakeram45_256x16 + PLACED ( 2490560 1111500 ) FN
++- i_cache_subsystem/i_nbdcache/sram_block\[5\].tag_sram/macro_mem\[0\].i_ram fakeram45_256x16 + FIXED ( 1051200 964800 ) N
+   + HALO 10000 10000 10000 10000
+  ;
+-- i_cache_subsystem/i_nbdcache/sram_block\[5\].tag_sram/macro_mem\[1\].i_ram fakeram45_256x16 + PLACED ( 2609080 1111500 ) N
++- i_cache_subsystem/i_nbdcache/sram_block\[5\].tag_sram/macro_mem\[1\].i_ram fakeram45_256x16 + FIXED ( 964180 26400 ) N
+   + HALO 10000 10000 10000 10000
+  ;
+-- i_cache_subsystem/i_nbdcache/sram_block\[5\].tag_sram/macro_mem\[2\].i_ram fakeram45_256x16 + PLACED ( 2727600 1111500 ) FN
++- i_cache_subsystem/i_nbdcache/sram_block\[5\].tag_sram/macro_mem\[2\].i_ram fakeram45_256x16 + FIXED ( 1593460 65600 ) N
+   + HALO 10000 10000 10000 10000
+  ;
+-- i_cache_subsystem/i_nbdcache/sram_block\[6\].data_sram/macro_mem\[0\].i_ram fakeram45_256x16 + PLACED ( 120200 1822620 ) N
++- i_cache_subsystem/i_nbdcache/sram_block\[6\].data_sram/macro_mem\[0\].i_ram fakeram45_256x16 + FIXED ( 2081890 1309200 ) N
+   + HALO 10000 10000 10000 10000
+  ;
+-- i_cache_subsystem/i_nbdcache/sram_block\[6\].data_sram/macro_mem\[1\].i_ram fakeram45_256x16 + PLACED ( 238720 1822620 ) FN
++- i_cache_subsystem/i_nbdcache/sram_block\[6\].data_sram/macro_mem\[1\].i_ram fakeram45_256x16 + FIXED ( 1615120 1295200 ) N
+   + HALO 10000 10000 10000 10000
+  ;
+-- i_cache_subsystem/i_nbdcache/sram_block\[6\].data_sram/macro_mem\[2\].i_ram fakeram45_256x16 + PLACED ( 357240 1822620 ) N
++- i_cache_subsystem/i_nbdcache/sram_block\[6\].data_sram/macro_mem\[2\].i_ram fakeram45_256x16 + FIXED ( 1337100 1684000 ) S
+   + HALO 10000 10000 10000 10000
+  ;
+-- i_cache_subsystem/i_nbdcache/sram_block\[6\].data_sram/macro_mem\[3\].i_ram fakeram45_256x16 + PLACED ( 475760 1822620 ) FN
++- i_cache_subsystem/i_nbdcache/sram_block\[6\].data_sram/macro_mem\[3\].i_ram fakeram45_256x16 + FIXED ( 2113050 1633600 ) S
+   + HALO 10000 10000 10000 10000
+  ;
+-- i_cache_subsystem/i_nbdcache/sram_block\[6\].data_sram/macro_mem\[4\].i_ram fakeram45_256x16 + PLACED ( 594280 1822620 ) N
++- i_cache_subsystem/i_nbdcache/sram_block\[6\].data_sram/macro_mem\[4\].i_ram fakeram45_256x16 + FIXED ( 2095570 687200 ) S
+   + HALO 10000 10000 10000 10000
+  ;
+-- i_cache_subsystem/i_nbdcache/sram_block\[6\].data_sram/macro_mem\[5\].i_ram fakeram45_256x16 + PLACED ( 712800 1822620 ) FN
++- i_cache_subsystem/i_nbdcache/sram_block\[6\].data_sram/macro_mem\[5\].i_ram fakeram45_256x16 + FIXED ( 1448820 639600 ) S
+   + HALO 10000 10000 10000 10000
+  ;
+-- i_cache_subsystem/i_nbdcache/sram_block\[6\].data_sram/macro_mem\[6\].i_ram fakeram45_256x16 + PLACED ( 831320 1822620 ) N
++- i_cache_subsystem/i_nbdcache/sram_block\[6\].data_sram/macro_mem\[6\].i_ram fakeram45_256x16 + FIXED ( 1647800 1614000 ) N
+   + HALO 10000 10000 10000 10000
+  ;
+-- i_cache_subsystem/i_nbdcache/sram_block\[6\].data_sram/macro_mem\[7\].i_ram fakeram45_256x16 + PLACED ( 949840 1822620 ) FN
++- i_cache_subsystem/i_nbdcache/sram_block\[6\].data_sram/macro_mem\[7\].i_ram fakeram45_256x16 + FIXED ( 2587910 1642000 ) N
+   + HALO 10000 10000 10000 10000
+  ;
+-- i_cache_subsystem/i_nbdcache/sram_block\[6\].tag_sram/macro_mem\[0\].i_ram fakeram45_256x16 + PLACED ( 712800 1467060 ) N
++- i_cache_subsystem/i_nbdcache/sram_block\[6\].tag_sram/macro_mem\[0\].i_ram fakeram45_256x16 + FIXED ( 492360 656400 ) S
+   + HALO 10000 10000 10000 10000
+  ;
+-- i_cache_subsystem/i_nbdcache/sram_block\[6\].tag_sram/macro_mem\[1\].i_ram fakeram45_256x16 + PLACED ( 831320 1467060 ) FN
++- i_cache_subsystem/i_nbdcache/sram_block\[6\].tag_sram/macro_mem\[1\].i_ram fakeram45_256x16 + FIXED ( 644360 337200 ) S
+   + HALO 10000 10000 10000 10000
+  ;
+-- i_cache_subsystem/i_nbdcache/sram_block\[6\].tag_sram/macro_mem\[2\].i_ram fakeram45_256x16 + PLACED ( 949840 1467060 ) N
++- i_cache_subsystem/i_nbdcache/sram_block\[6\].tag_sram/macro_mem\[2\].i_ram fakeram45_256x16 + FIXED ( 1126060 345600 ) N
+   + HALO 10000 10000 10000 10000
+  ;
+-- i_cache_subsystem/i_nbdcache/sram_block\[7\].data_sram/macro_mem\[0\].i_ram fakeram45_256x16 + PLACED ( 1305380 1822620 ) N
++- i_cache_subsystem/i_nbdcache/sram_block\[7\].data_sram/macro_mem\[0\].i_ram fakeram45_256x16 + FIXED ( 2040510 999500 ) S
+   + HALO 10000 10000 10000 10000
+  ;
+-- i_cache_subsystem/i_nbdcache/sram_block\[7\].data_sram/macro_mem\[1\].i_ram fakeram45_256x16 + PLACED ( 1423900 1822620 ) FN
++- i_cache_subsystem/i_nbdcache/sram_block\[7\].data_sram/macro_mem\[1\].i_ram fakeram45_256x16 + FIXED ( 1492920 943500 ) S
+   + HALO 10000 10000 10000 10000
+  ;
+-- i_cache_subsystem/i_nbdcache/sram_block\[7\].data_sram/macro_mem\[2\].i_ram fakeram45_256x16 + PLACED ( 1542420 1822620 ) N
++- i_cache_subsystem/i_nbdcache/sram_block\[7\].data_sram/macro_mem\[2\].i_ram fakeram45_256x16 + FIXED ( 1282400 1991100 ) N
+   + HALO 10000 10000 10000 10000
+  ;
+-- i_cache_subsystem/i_nbdcache/sram_block\[7\].data_sram/macro_mem\[3\].i_ram fakeram45_256x16 + PLACED ( 1660940 1822620 ) FN
++- i_cache_subsystem/i_nbdcache/sram_block\[7\].data_sram/macro_mem\[3\].i_ram fakeram45_256x16 + FIXED ( 2250630 2262700 ) N
+   + HALO 10000 10000 10000 10000
+  ;
+-- i_cache_subsystem/i_nbdcache/sram_block\[7\].data_sram/macro_mem\[4\].i_ram fakeram45_256x16 + PLACED ( 1779460 1822620 ) N
++- i_cache_subsystem/i_nbdcache/sram_block\[7\].data_sram/macro_mem\[4\].i_ram fakeram45_256x16 + FIXED ( 2231510 377900 ) N
+   + HALO 10000 10000 10000 10000
+  ;
+-- i_cache_subsystem/i_nbdcache/sram_block\[7\].data_sram/macro_mem\[5\].i_ram fakeram45_256x16 + PLACED ( 1897980 1822620 ) FN
++- i_cache_subsystem/i_nbdcache/sram_block\[7\].data_sram/macro_mem\[5\].i_ram fakeram45_256x16 + FIXED ( 1628060 702700 ) N
+   + HALO 10000 10000 10000 10000
+  ;
+-- i_cache_subsystem/i_nbdcache/sram_block\[7\].data_sram/macro_mem\[6\].i_ram fakeram45_256x16 + PLACED ( 2016500 1822620 ) N
++- i_cache_subsystem/i_nbdcache/sram_block\[7\].data_sram/macro_mem\[6\].i_ram fakeram45_256x16 + FIXED ( 1133820 1991100 ) N
+   + HALO 10000 10000 10000 10000
+  ;
+-- i_cache_subsystem/i_nbdcache/sram_block\[7\].data_sram/macro_mem\[7\].i_ram fakeram45_256x16 + PLACED ( 2135000 1822620 ) FN
++- i_cache_subsystem/i_nbdcache/sram_block\[7\].data_sram/macro_mem\[7\].i_ram fakeram45_256x16 + FIXED ( 2589830 1954700 ) N
+   + HALO 10000 10000 10000 10000
+  ;
+-- i_cache_subsystem/i_nbdcache/sram_block\[7\].tag_sram/macro_mem\[0\].i_ram fakeram45_256x16 + PLACED ( 1897980 1467060 ) N
++- i_cache_subsystem/i_nbdcache/sram_block\[7\].tag_sram/macro_mem\[0\].i_ram fakeram45_256x16 + FIXED ( 1291360 656400 ) N
+   + HALO 10000 10000 10000 10000
+  ;
+-- i_cache_subsystem/i_nbdcache/sram_block\[7\].tag_sram/macro_mem\[1\].i_ram fakeram45_256x16 + PLACED ( 2016500 1467060 ) FN
++- i_cache_subsystem/i_nbdcache/sram_block\[7\].tag_sram/macro_mem\[1\].i_ram fakeram45_256x16 + FIXED ( 651960 26400 ) S
+   + HALO 10000 10000 10000 10000
+  ;
+-- i_cache_subsystem/i_nbdcache/sram_block\[7\].tag_sram/macro_mem\[2\].i_ram fakeram45_256x16 + PLACED ( 2135000 1467060 ) N
++- i_cache_subsystem/i_nbdcache/sram_block\[7\].tag_sram/macro_mem\[2\].i_ram fakeram45_256x16 + FIXED ( 1120360 26400 ) N
+   + HALO 10000 10000 10000 10000
+  ;
+-- i_cache_subsystem/i_nbdcache/valid_dirty_sram/macro_mem\[0\].i_ram fakeram45_256x16 + FIXED ( 349650 1491400 ) N
++- i_cache_subsystem/i_nbdcache/valid_dirty_sram/macro_mem\[0\].i_ram fakeram45_256x16 + FIXED ( 1031440 1264000 ) N
+   + HALO 10000 10000 10000 10000
+  ;
+ - commit_stage_i/g3010__2398 OAI21_X1
