@@ -18,7 +18,7 @@ if {[string match "nets*" $::env(EXPERIMENT)]} {
         set dbnet [[ord::get_db_block] findNet $name]
         if {$dbnet == "NULL"} {error "Could not find $name"}
         puts "Repair failing path net $name"
-        rsz::repair_net_cmd [sta::dbToSta $dbnet] [rsz::check_max_wire_length 0 true] 0 0
+        rsz::repair_net_cmd [sta::db_net_to_sta $dbnet] [rsz::check_max_wire_length 0 true] 0 0
     }
     close $f
 } else {

@@ -9,7 +9,7 @@ jobs:
       fail-fast: false
       matrix:
         design: [ariane133, nvdla]
-        experiment: [sync75, sync72]
+        experiment: [nets75, nets72]
     env:
       DESIGN: ${{ matrix.design }}
       EXPERIMENT: ${{ matrix.experiment }}
