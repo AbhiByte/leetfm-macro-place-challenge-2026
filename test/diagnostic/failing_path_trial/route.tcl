@@ -1,6 +1,5 @@
 read_db /work/$::env(CHECKPOINT).odb
 source /trial/load.tcl
-if {$::env(DESIGN) eq "nvdla" && $::env(CHECKPOINT) eq "cts"} { make_tracks }
 check_placement
 estimate_parasitics -placement
 set opts {}
