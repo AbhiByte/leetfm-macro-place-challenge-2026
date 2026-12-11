@@ -1,0 +1,29 @@
+name: NVDLA SRAM path-guided displacements
+on:
+  push:
+    branches: [codex/nvdla-path-displacements]
+jobs:
+  route:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 65
+    strategy:
+      fail-fast: false
+      matrix:
+        step: ["0", "1.5", "3", "6"]
+    env:
+      DESIGN: nvdla
+      EXPERIMENT: pin_displacement
+      PLACEMENT_DENSITY: '0.75'
+      STEP_UM: ${{ matrix.step }}
+    steps:
+      - uses: actions/checkout@v4
+      - run: bash test/diagnostic/failing_path_trial/ci.sh
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: nvdla-${{ env.PLACEMENT_DENSITY }}-dx${{ matrix.step }}
+          retention-days: 7
+          path: |
+            work/*.log
+            work/*.json
+            work/baseline-macros.tsv

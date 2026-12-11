@@ -33,6 +33,15 @@ if [[ $DESIGN == ariane133 ]]; then
     fi
 else
     cp "$trial/nvdla.tsv" work/baseline-macros.tsv
+    if [[ $EXPERIMENT == pin_displacement ]]; then
+        python3 "$trial/set_pin_displacement.py" work/baseline-macros.tsv "$STEP_UM"
+        run /scripts/prepare.tcl import
+        sed "s/global_placement -density 0.75/global_placement -density $PLACEMENT_DENSITY/" /dev/stdin \
+            < test/diagnostic/nvdla_route/place.tcl > work/placement.tcl
+        run /work/placement.tcl place
+        run /trial/pin_metrics.tcl route
+        exit 0
+    fi
     run /scripts/prepare.tcl import
     if [[ $EXPERIMENT == sensitivity || $EXPERIMENT == group72 ]]; then
         sed 's/global_placement -density 0.75/global_placement -density 0.72/' test/diagnostic/nvdla_route/place.tcl > work/nvdla_sensitivity.tcl
