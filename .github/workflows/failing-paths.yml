@@ -1,0 +1,27 @@
+name: Failing-path timing on the manufacturing grid
+on:
+  push:
+    branches: [codex/path-guided-timing-trials]
+jobs:
+  paired:
+    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        design: [ariane133, nvdla]
+        experiment: [critical_route, repair]
+    env:
+      DESIGN: ${{ matrix.design }}
+      EXPERIMENT: ${{ matrix.experiment }}
+    timeout-minutes: 75
+    steps:
+      - uses: actions/checkout@v4
+      - run: bash test/diagnostic/failing_path_trial/ci.sh
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ${{ matrix.design }}-${{ matrix.experiment }}
+          retention-days: 7
+          path: |
+            work/*.log
+            work/*-paths.json
