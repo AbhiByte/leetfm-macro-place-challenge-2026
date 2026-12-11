@@ -1,66 +1,39 @@
-name: Verify post-CTS timing ECOs by constrained path group
+name: Verify bounded synchronous timing repairs from shared checkpoints
 on:
   push:
-    branches: [codex/path-cell-trial]
+    branches: [codex/synchronous-gate-ladder]
+permissions:
+  contents: read
+  actions: read
 jobs:
-  prepare:
-    runs-on: ubuntu-24.04
-    strategy:
-      fail-fast: false
-      matrix:
-        design: [ariane133, nvdla]
-        density: ['75', '72']
-    env:
-      DESIGN: ${{ matrix.design }}
-      DENSITY: ${{ matrix.density }}
-      PHASE: prepare
-    timeout-minutes: 75
-    steps:
-      - uses: actions/checkout@v4
-      - run: python3 -m unittest discover -s test/diagnostic/failing_path_trial -p test_select_eco.py
-      - run: bash test/diagnostic/failing_path_trial/ci.sh
-      - uses: actions/upload-artifact@v4
-        with:
-          name: snapshot-${{ matrix.design }}-${{ matrix.density }}
-          retention-days: 2
-          compression-level: 0
-          path: snapshot.tgz
-      - uses: actions/upload-artifact@v4
-        if: always()
-        with:
-          name: controls-${{ matrix.design }}-${{ matrix.density }}
-          retention-days: 7
-          path: |
-            work/*.log
-            work/score-*
   candidate:
-    needs: prepare
     runs-on: ubuntu-24.04
     strategy:
       fail-fast: false
       matrix:
         design: [ariane133, nvdla]
         density: ['75', '72']
-        candidate: [setup, electrical, synchronous, nets]
+        limit: [1, 4, 8]
     env:
       DESIGN: ${{ matrix.design }}
       DENSITY: ${{ matrix.density }}
-      CANDIDATE: ${{ matrix.candidate }}
+      CANDIDATE: synchronous${{ matrix.limit }}
       PHASE: candidate
     timeout-minutes: 75
     steps:
       - uses: actions/checkout@v4
       - uses: actions/download-artifact@v4
         with:
+          github-token: ${{ github.token }}
+          run-id: 48722361725
           name: snapshot-${{ matrix.design }}-${{ matrix.density }}
       - run: tar -xzf snapshot.tgz && bash test/diagnostic/failing_path_trial/ci.sh
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: result-${{ matrix.design }}-${{ matrix.density }}-${{ matrix.candidate }}
+          name: result-${{ matrix.design }}-${{ matrix.density }}-synchronous${{ matrix.limit }}
           retention-days: 7
           path: |
             work/*.log
             work/changes.tsv
-            work/nets.txt
             work/score-*

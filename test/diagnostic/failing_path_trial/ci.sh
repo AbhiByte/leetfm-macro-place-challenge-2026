@@ -58,8 +58,10 @@ fi
     exit
 fi
 export EXPERIMENT=$CANDIDATE
-if [[ $CANDIDATE == synchronous ]]; then
-    python3 "$trial/rank_gates.py" work/baseline-paths.json source/Enablements/NanGate45/lef/NangateOpenCellLibrary.macro.mod.lef --limit 16 --per-group --synchronous-only > work/changes.tsv
+if [[ $CANDIDATE == synchronous* ]]; then
+    limit="${CANDIDATE#synchronous}"
+    limit="${limit:-16}"
+    python3 "$trial/rank_gates.py" work/baseline-paths.json source/Enablements/NanGate45/lef/NangateOpenCellLibrary.macro.mod.lef --limit "$limit" --per-group --synchronous-only > work/changes.tsv
     run /trial/change_drive.tcl changes
     python3 "$trial/verify_liberty.py" source/Enablements/NanGate45/lib/NangateOpenCellLibrary_typical.lib work/changes.log
     export CHECKPOINT=changed
