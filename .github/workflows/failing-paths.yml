@@ -1,4 +1,4 @@
-name: Failing-path timing on the manufacturing grid
+name: Verify setup and hold repair on shared physical checkpoints
 on:
   push:
     branches: [codex/path-guided-timing-trials]
@@ -9,20 +9,22 @@ jobs:
       fail-fast: false
       matrix:
         design: [ariane133, nvdla]
-        experiment: [stage75, stage72]
+        density: ['75', '72']
     env:
       DESIGN: ${{ matrix.design }}
-      EXPERIMENT: ${{ matrix.experiment }}
     timeout-minutes: 75
     steps:
       - uses: actions/checkout@v4
-      - run: bash test/diagnostic/failing_path_trial/ci.sh
+      - uses: actions/download-artifact@v4
+        with:
+          name: snapshot-${{ matrix.design }}-${{ matrix.density }}
+          run-id: 48722361725
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+      - run: tar xzf snapshot.tgz && bash test/diagnostic/failing_path_trial/balanced.sh
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: ${{ matrix.design }}-${{ matrix.experiment }}
-          retention-days: 7
+          name: balanced-${{ matrix.design }}-${{ matrix.density }}
           path: |
             work/*.log
-            work/changes.tsv
-            work/*-paths.json
+            work/score-*
