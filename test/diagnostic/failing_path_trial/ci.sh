@@ -25,7 +25,7 @@ if [[ $DESIGN == ariane133 ]]; then
     cp source/Flows/NanGate45/ariane133/def/Util_51/manual_floorplan.def work/baseline/placement.def
     patch work/baseline/placement.def "$trial/ariane.patch"
     echo '4bc21ed5367920673ba8c3d02c9e0b86211d2b95310dd68325b9791b8b53c4dc  work/baseline/placement.def' | sha256sum -c -
-    if [[ $EXPERIMENT == sensitivity || $EXPERIMENT == group72 ]]; then
+    if [[ $EXPERIMENT == sensitivity || $EXPERIMENT == *72 ]]; then
         sed 's/global_placement -density 0.75/global_placement -density 0.72/' "$trial/ariane_cts.tcl" > work/ariane_sensitivity.tcl
         run /work/ariane_sensitivity.tcl place
     else
@@ -34,7 +34,7 @@ if [[ $DESIGN == ariane133 ]]; then
 else
     cp "$trial/nvdla.tsv" work/baseline-macros.tsv
     run /scripts/prepare.tcl import
-    if [[ $EXPERIMENT == sensitivity || $EXPERIMENT == group72 ]]; then
+    if [[ $EXPERIMENT == sensitivity || $EXPERIMENT == *72 ]]; then
         sed 's/global_placement -density 0.75/global_placement -density 0.72/' test/diagnostic/nvdla_route/place.tcl > work/nvdla_sensitivity.tcl
         run /work/nvdla_sensitivity.tcl place
     else
