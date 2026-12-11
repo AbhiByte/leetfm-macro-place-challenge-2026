@@ -1,5 +1,7 @@
-read_db /work/guide.odb
+read_db /work/cts.odb
 source /trial/load.tcl
+estimate_parasitics -placement
+global_route -congestion_iterations 30 -allow_congestion
 estimate_parasitics -global_routing
 report_worst_slack -max -digits 5
 global_route -start_incremental
