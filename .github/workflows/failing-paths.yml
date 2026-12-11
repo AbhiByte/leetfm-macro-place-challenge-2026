@@ -1,66 +1,39 @@
-name: Verify post-CTS timing ECOs by constrained path group
+name: Verify release timing CLI on archived post-CTS placements
 on:
   push:
-    branches: [codex/path-cell-trial]
+    branches: [codex/release-grid-cli-verify]
+permissions:
+  contents: read
+  actions: read
 jobs:
-  prepare:
+  compare:
     runs-on: ubuntu-24.04
     strategy:
       fail-fast: false
       matrix:
         design: [ariane133, nvdla]
-        density: ['75', '72']
+        density: ['75','72']
+    timeout-minutes: 120
     env:
       DESIGN: ${{ matrix.design }}
-      DENSITY: ${{ matrix.density }}
-      PHASE: prepare
-    timeout-minutes: 75
-    steps:
-      - uses: actions/checkout@v4
-      - run: python3 -m unittest discover -s test/diagnostic/failing_path_trial -p test_select_eco.py
-      - run: bash test/diagnostic/failing_path_trial/ci.sh
-      - uses: actions/upload-artifact@v4
-        with:
-          name: snapshot-${{ matrix.design }}-${{ matrix.density }}
-          retention-days: 2
-          compression-level: 0
-          path: snapshot.tgz
-      - uses: actions/upload-artifact@v4
-        if: always()
-        with:
-          name: controls-${{ matrix.design }}-${{ matrix.density }}
-          retention-days: 7
-          path: |
-            work/*.log
-            work/score-*
-  candidate:
-    needs: prepare
-    runs-on: ubuntu-24.04
-    strategy:
-      fail-fast: false
-      matrix:
-        design: [ariane133, nvdla]
-        density: ['75', '72']
-        candidate: [setup, electrical, synchronous, nets]
-    env:
-      DESIGN: ${{ matrix.design }}
-      DENSITY: ${{ matrix.density }}
-      CANDIDATE: ${{ matrix.candidate }}
-      PHASE: candidate
-    timeout-minutes: 75
     steps:
       - uses: actions/checkout@v4
       - uses: actions/download-artifact@v4
         with:
+          run-id: '48722361725'
+          github-token: ${{ github.token }}
           name: snapshot-${{ matrix.design }}-${{ matrix.density }}
-      - run: tar -xzf snapshot.tgz && bash test/diagnostic/failing_path_trial/ci.sh
+      - run: |
+          tar -xzf snapshot.tgz
+          docker run --rm -e DESIGN -v "$PWD:/workspace" -v "$PWD/source:/source:ro" -w /workspace openroad/orfs@sha256:28d98a8139c5091ea04ea367f86bf49bc197ec943e0a3c72cc8c7f141e8df9a9 python3 scripts/openroad/compare_timing.py work/cts.odb test/diagnostic/failing_path_trial/load.tcl work/release --threads 2 --openroad /OpenROAD-flow-scripts/tools/install/OpenROAD/bin/openroad | tee selected.log
+          sha256sum scripts/openroad/*.{py,tcl} work/cts.odb work/release/*.odb > release-hashes.txt
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: result-${{ matrix.design }}-${{ matrix.density }}-${{ matrix.candidate }}
-          retention-days: 7
+          name: release-${{ matrix.design }}-${{ matrix.density }}
           path: |
-            work/*.log
-            work/changes.tsv
-            work/nets.txt
-            work/score-*
+            selected.log
+            release-hashes.txt
+            work/release/**/*.tsv
+            work/release/*.log
+          retention-days: 14
