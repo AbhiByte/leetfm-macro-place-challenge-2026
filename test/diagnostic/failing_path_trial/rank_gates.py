@@ -7,10 +7,11 @@ import json
 import re
 
 
-def select(report, lef, limit):
+def select(report, lef, limit, per_group=False):
     available = set(re.findall(r"^MACRO\s+(\S+)", lef.read_text(), re.MULTILINE))
     logic = re.compile(r"(AND\d*|OR\d*|AOI\d+|OAI\d+|BUF|INV|MUX\d+|NAND\d+|NOR\d+|XNOR\d+|XOR\d+)_X(\d+)")
     scores = defaultdict(float)
+    groups = defaultdict(lambda: defaultdict(float))
     changes = {}
     for path in json.loads(report.read_text())["checks"]:
         if path["slack"] >= 0:
@@ -29,10 +30,13 @@ def select(report, lef, limit):
                 if larger in available:
                     name = dst["instance"]
                     changes[name] = dst["cell"], larger
-                    scores[name] += delay * -path["slack"] * 1e18
+                    value = delay * -path["slack"] * 1e18
+                    scores[name] += value
+                    groups[path["path_group"]][name] += value
                     break
-    return [(name, *changes[name], scores[name]) for name in
-            sorted(scores, key=lambda n: (-scores[n], n))[:limit]]
+    pools = groups.values() if per_group else [scores]
+    chosen = {name for pool in pools for name in sorted(pool, key=lambda n: (-pool[n], n))[:limit]}
+    return [(name, *changes[name], scores[name]) for name in sorted(chosen)]
 
 
 if __name__ == "__main__":
@@ -40,6 +44,7 @@ if __name__ == "__main__":
     p.add_argument("report", type=Path)
     p.add_argument("lef", type=Path)
     p.add_argument("--limit", type=int, default=16)
+    p.add_argument("--per-group", action="store_true")
     a = p.parse_args()
-    for row in select(a.report, a.lef, a.limit):
+    for row in select(a.report, a.lef, a.limit, a.per_group):
         print(*row, sep="\t")

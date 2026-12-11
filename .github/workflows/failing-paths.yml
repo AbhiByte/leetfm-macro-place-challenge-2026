@@ -9,7 +9,10 @@ jobs:
       fail-fast: false
       matrix:
         design: [ariane133, nvdla]
-        experiment: [sensitivity]
+        experiment: [group75, group72]
+        exclude:
+          - design: ariane133
+            experiment: group75
     env:
       DESIGN: ${{ matrix.design }}
       EXPERIMENT: ${{ matrix.experiment }}
