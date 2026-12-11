@@ -1,7 +1,7 @@
-name: Failing-path timing on the manufacturing grid
+name: Path-directed standard-cell placement
 on:
   push:
-    branches: [codex/path-guided-timing-trials]
+    branches: [codex/path-cell-trial]
 jobs:
   paired:
     runs-on: ubuntu-24.04
@@ -9,10 +9,8 @@ jobs:
       fail-fast: false
       matrix:
         design: [ariane133, nvdla]
-        experiment: [critical_route, repair]
     env:
       DESIGN: ${{ matrix.design }}
-      EXPERIMENT: ${{ matrix.experiment }}
     timeout-minutes: 75
     steps:
       - uses: actions/checkout@v4
@@ -20,8 +18,9 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: ${{ matrix.design }}-${{ matrix.experiment }}
+          name: ${{ matrix.design }}-cells
           retention-days: 7
           path: |
+            work/moves.tsv
             work/*.log
             work/*-paths.json

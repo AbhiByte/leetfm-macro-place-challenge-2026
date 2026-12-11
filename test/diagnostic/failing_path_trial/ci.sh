@@ -34,11 +34,11 @@ else
 fi
 export CHECKPOINT=cts METHOD=baseline
 run /trial/route.tcl baseline
-if [[ $EXPERIMENT == critical_route ]]; then
-    export METHOD=critical_route
-    run /trial/route.tcl critical_route
-else
-    run /trial/repair.tcl repair
-    export METHOD=repaired CHECKPOINT=repair
-    run /trial/route.tcl repaired
-fi
+run /trial/cells_dump.tcl dump
+python3 "$trial/cells_plan.py" work | tee work/plan.log
+for arm in control moved; do
+    export METHOD=$arm CHECKPOINT=$arm
+    run /trial/cells_apply.tcl "place-$arm"
+    run /trial/route.tcl "$arm"
+done
+python3 "$trial/cells_verify.py" work | tee work/audit.log
