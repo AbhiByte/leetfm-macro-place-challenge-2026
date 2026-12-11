@@ -8,8 +8,8 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        design: [nvdla]
-        experiment: [critical_route, repair]
+        design: [ariane133, nvdla]
+        experiment: [gates4, gates16, noop]
     env:
       DESIGN: ${{ matrix.design }}
       EXPERIMENT: ${{ matrix.experiment }}
@@ -24,4 +24,5 @@ jobs:
           retention-days: 7
           path: |
             work/*.log
+            work/changes.tsv
             work/*-paths.json

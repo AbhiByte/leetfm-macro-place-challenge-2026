@@ -15,7 +15,7 @@ for f in "${files[@]}" Enablements/NanGate45/lef/{NangateOpenCellLibrary.tech,Na
     curl -fsSL --retry 3 "$url/$f" -o "source/$f"
 done
 run() {
-    docker run --rm -e ARM=baseline -e WITH_CTS=1 -e DESIGN -e CHECKPOINT -e METHOD \
+    docker run --rm -e ARM=baseline -e WITH_CTS=1 -e DESIGN -e EXPERIMENT -e CHECKPOINT -e METHOD \
         -v "$PWD/work:/work" -v "$PWD/source:/source:ro" -v "$PWD/$trial:/trial:ro" \
         -v "$PWD/test/diagnostic/nvdla_route:/scripts:ro" \
         openroad/orfs@sha256:28d98a8139c5091ea04ea367f86bf49bc197ec943e0a3c72cc8c7f141e8df9a9 \
@@ -34,7 +34,14 @@ else
 fi
 export CHECKPOINT=cts METHOD=baseline
 run /trial/route.tcl baseline
-if [[ $EXPERIMENT == critical_route ]]; then
+if [[ $EXPERIMENT == gates* || $EXPERIMENT == noop ]]; then
+    limit=${EXPERIMENT#gates}
+    if [[ $EXPERIMENT == noop ]]; then limit=0; fi
+    python3 "$trial/rank_gates.py" work/baseline-paths.json source/Enablements/NanGate45/lef/NangateOpenCellLibrary.macro.mod.lef --limit "$limit" > work/changes.tsv
+    run /trial/change_drive.tcl changes
+    export CHECKPOINT=changed METHOD=$EXPERIMENT
+    run /trial/route.tcl "$METHOD"
+elif [[ $EXPERIMENT == critical_route ]]; then
     export METHOD=critical_route
     run /trial/route.tcl critical_route
 else

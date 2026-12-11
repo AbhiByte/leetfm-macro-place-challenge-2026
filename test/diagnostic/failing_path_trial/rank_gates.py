@@ -1,0 +1,45 @@
+"""Rank logic gates by their delay contribution on the worst failing setup paths."""
+
+import argparse
+from collections import defaultdict
+from pathlib import Path
+import json
+import re
+
+
+def select(report, lef, limit):
+    available = set(re.findall(r"^MACRO\s+(\S+)", lef.read_text(), re.MULTILINE))
+    logic = re.compile(r"(AND\d*|OR\d*|AOI\d+|OAI\d+|BUF|INV|MUX\d+|NAND\d+|NOR\d+|XNOR\d+|XOR\d+)_X(\d+)")
+    scores = defaultdict(float)
+    changes = {}
+    for path in json.loads(report.read_text())["checks"]:
+        if path["slack"] >= 0:
+            continue
+        pins = path["source_path"]
+        for src, dst in zip(pins, pins[1:]):
+            if src["instance"] != dst["instance"]:
+                continue
+            delay = dst["arrival"] - src["arrival"]
+            kind = logic.fullmatch(dst["cell"])
+            if delay <= 0 or kind is None:
+                continue
+            old_strength = int(kind[2])
+            for strength in range(old_strength + 1, 2 * old_strength + 1):
+                larger = f"{kind[1]}_X{strength}"
+                if larger in available:
+                    name = dst["instance"]
+                    changes[name] = dst["cell"], larger
+                    scores[name] += delay * -path["slack"] * 1e18
+                    break
+    return [(name, *changes[name], scores[name]) for name in
+            sorted(scores, key=lambda n: (-scores[n], n))[:limit]]
+
+
+if __name__ == "__main__":
+    p = argparse.ArgumentParser(description=__doc__)
+    p.add_argument("report", type=Path)
+    p.add_argument("lef", type=Path)
+    p.add_argument("--limit", type=int, default=16)
+    a = p.parse_args()
+    for row in select(a.report, a.lef, a.limit):
+        print(*row, sep="\t")
